@@ -1,0 +1,1547 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Communication in Nursing QBank</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg1:#0a0f1f;--bg2:#0a0f1f;--bg3:#0a0f1f;--primary:#4fc3f7;--primary-dark:#0288d1;--accent:#ffd54f;--danger:#ef5350;--success:#66bb6a;--text:#e2e8f0;--muted:#a0aec0;--radius:16px;--shadow:0 10px 30px rgba(0,0,0,0.4);--glow:0 0 25px rgba(79,195,247,0.12);--max-width:600px;--bg-card:rgba(255,255,255,0.06);--border-card:rgba(255,255,255,0.06)}
+body.light{--bg1:#fff;--bg2:#fff;--bg3:#fff;--bg-card:#fff;--border-card:#ccc;--text:#000;--muted:#555;--primary:#1565c0;--primary-dark:#0d47a1;--accent:#f9a825;--danger:#c62828;--success:#2e7d32;--shadow:0 2px 8px rgba(0,0,0,0.08);--glow:none;background:#fff!important;background-image:none!important;animation:none!important}
+body{font-family:"Tahoma","Segoe UI","Cairo",sans-serif;background:var(--bg1);min-height:100vh;color:var(--text);display:flex;flex-direction:column;align-items:center;padding:12px 10px;transition:background .4s,color .3s}
+.app{width:100%;max-width:var(--max-width);position:relative;z-index:1}
+.top-header{text-align:center;padding:8px 0 4px}
+.top-header h1{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--primary-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+body.light .top-header h1{background:none;-webkit-background-clip:unset;-webkit-text-fill-color:unset;color:#000;text-shadow:none}
+.top-header .sub{font-size:.9rem;color:var(--primary);font-weight:600}
+.top-header .creator{font-size:.7rem;color:var(--muted);margin-top:4px}
+.top-header .creator .name{color:var(--text);font-weight:700}
+body.light .top-header .creator .name{color:#000}
+.theme-toggle-wrap{display:flex;justify-content:flex-end;margin-bottom:6px}
+.theme-toggle{display:flex;background:var(--bg-card);border:1px solid var(--border-card);border-radius:30px;padding:3px;gap:2px}
+.theme-toggle button{background:transparent;border:none;padding:4px 14px;border-radius:30px;font-size:.8rem;color:var(--muted);cursor:pointer;transition:.3s}
+.theme-toggle button.active{background:var(--primary);color:#fff;font-weight:700}
+body.light .theme-toggle button.active{background:#1565c0;color:#fff}
+.card{background:var(--bg-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border-card);border-radius:var(--radius);box-shadow:var(--shadow),var(--glow);padding:16px 14px;margin-bottom:14px;transition:transform .2s,background .3s,border .3s;color:var(--text)}
+body.light .card{background:#fff;border:1px solid #ccc;backdrop-filter:none}
+.card-title{margin:0 0 12px;font-size:1rem;border-inline-start:3px solid var(--primary);padding-inline-start:10px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.card-title i{color:var(--accent);margin-left:6px}
+.card-title-actions{display:flex;align-items:center;gap:6px}
+.card-title .select-all-btn{background:rgba(255,255,255,0.06);border:1px solid var(--border-card);color:var(--muted);border-radius:12px;padding:2px 12px;font-size:.7rem;cursor:pointer;transition:.2s;font-weight:600}
+body.light .card-title .select-all-btn{background:#f0f0f0;border-color:#ccc;color:#333}
+.card-title .select-all-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.card-title .pdf-all-btn{background:rgba(239,83,80,0.12);border:1px solid rgba(239,83,80,0.35);color:#ff8a80;border-radius:12px;padding:2px 10px;font-size:.7rem;cursor:pointer;transition:.2s;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.card-title .pdf-all-btn i{color:inherit;margin-left:0}
+.card-title .pdf-all-btn:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+body.light .card-title .pdf-all-btn{background:#ffebee;border-color:#ef9a9a;color:#c62828}
+body.light .card-title .pdf-all-btn:hover{background:#c62828;color:#fff}
+.action-icons{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap}
+.action-icon{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:6px 14px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font-size:.7rem;font-weight:600;min-width:56px}
+.action-icon .icon{font-size:1.5rem}
+.action-icon .label{font-size:.55rem}
+.action-icon.active{border-color:var(--primary);background:rgba(79,195,247,0.08)}
+body.light .action-icon.active{border-color:#1565c0;background:#e3f2fd}
+.sub-options{display:none;padding:8px 10px;margin-top:6px;background:rgba(0,0,0,0.15);border-radius:12px;border:1px solid var(--border-card);flex-wrap:wrap;gap:6px;justify-content:center}
+body.light .sub-options{background:#f5f5f5;border-color:#ccc}
+.sub-options.show{display:flex}
+.sub-options .action-btn{border:1px solid var(--border-card);background:rgba(255,255,255,0.03);border-radius:12px;padding:5px 16px;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+body.light .sub-options .action-btn{background:#fff;border-color:#ccc;color:#333}
+.sub-options .action-btn.active{border-color:var(--primary);background:rgba(79,195,247,0.12);color:var(--text)}
+body.light .sub-options .action-btn.active{border-color:#1565c0;background:#bbdefb;color:#000}
+.section-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto}
+.section-item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border-card);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .15s;font-size:.85rem;color:var(--text);gap:8px}
+body.light .section-item{border-color:#ccc}
+.section-item.active{border-color:var(--primary);background:rgba(79,195,247,0.08)}
+body.light .section-item.active{border-color:#1565c0;background:#e3f2fd}
+.section-item .sec-title{flex:1;text-align:right;font-weight:600;line-height:1.4}
+.section-item .cnt{background:rgba(255,255,255,0.06);border-radius:30px;padding:2px 10px;font-size:.72rem;color:var(--muted);font-weight:700;min-width:36px;text-align:center}
+body.light .section-item .cnt{background:#ddd;color:#333}
+.section-item .info-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
+.section-item .info-btn:hover{color:var(--primary)}
+.section-item .pdf-btn{background:rgba(239,83,80,0.12);border:1px solid rgba(239,83,80,0.3);color:#ff8a80;cursor:pointer;font-size:.85rem;padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:4px;font-weight:700;transition:.15s;flex-shrink:0}
+.section-item .pdf-btn:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+body.light .section-item .pdf-btn{background:#ffebee;border-color:#ef9a9a;color:#c62828}
+body.light .section-item .pdf-btn:hover{background:#c62828;color:#fff}
+#section-explanation{margin-top:12px;padding:16px;background:rgba(0,0,0,0.15);border-radius:var(--radius);border:1px solid var(--border-card);display:none}
+body.light #section-explanation{background:#f5f5f5;border-color:#ccc}
+#section-explanation.show{display:block}
+.explain-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.explain-controls{display:flex;gap:6px;align-items:center}
+.explain-controls .lang-btn{background:rgba(255,255,255,0.06);border:1px solid var(--border-card);color:var(--muted);padding:4px 10px;border-radius:20px;font-size:.7rem;cursor:pointer;font-weight:600}
+body.light .explain-controls .lang-btn{background:#fff;border-color:#ccc;color:#333}
+.explain-controls .lang-btn.active{border-color:var(--primary);background:rgba(79,195,247,0.12);color:var(--text)}
+body.light .explain-controls .lang-btn.active{border-color:#1565c0;background:#bbdefb;color:#000}
+.explain-controls .close-explain{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.explain-controls .close-explain:hover{color:var(--danger)}
+#explain-text{font-size:.9rem;line-height:2;color:var(--text);background:rgba(0,0,0,0.1);padding:12px;border-radius:10px;min-height:60px;white-space:pre-wrap}
+#explain-text.en{direction:ltr;text-align:left}
+#explain-text.ar{direction:rtl;text-align:right}
+body.light #explain-text{background:#fff;color:#000;border:1px solid #ccc}
+.big-btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(79,195,247,0.25);transition:all .15s;position:relative;overflow:hidden;margin-bottom:14px}
+body.light .big-btn{background:#1565c0;color:#fff;box-shadow:0 2px 8px rgba(21,101,192,0.3)}
+.big-btn.secondary{background:linear-gradient(135deg,#4a5568,#2d3748)}
+body.light .big-btn.secondary{background:#757575}
+.big-btn.warn{background:linear-gradient(135deg,var(--accent),#f57f17)}
+body.light .big-btn.warn{background:#f9a825;color:#000}
+.big-btn.danger{background:linear-gradient(135deg,#ef5350,#c62828);box-shadow:0 6px 20px rgba(239,83,80,0.25)}
+body.light .big-btn.danger{background:#c62828;color:#fff}
+.big-btn:disabled{opacity:.5;cursor:not-allowed}
+.stats-row{display:flex;justify-content:space-around;gap:8px;text-align:center;margin:6px 0}
+.stats-row .stat .num{font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--primary),#81d4fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+body.light .stats-row .stat .num{background:none;-webkit-background-clip:unset;-webkit-text-fill-color:unset;color:#000}
+.stats-row .stat .lbl{font-size:.7rem;color:var(--muted)}
+.progress-stats{display:flex;align-items:center;gap:16px}
+.progress-ring{position:relative;width:70px;height:70px;flex-shrink:0}
+.progress-ring svg{transform:rotate(-90deg);width:70px;height:70px}
+.progress-ring .bg{fill:none;stroke:var(--border-card);stroke-width:6}
+body.light .progress-ring .bg{stroke:#ccc}
+.progress-ring .fg{fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset .6s}
+body.light .progress-ring .fg{stroke:#1565c0}
+.progress-ring .center-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:var(--text)}
+.weak-link{margin-top:10px;font-size:.75rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px}
+.weak-link i{color:var(--accent)}
+.action-row-bottom{display:flex;gap:8px;margin-top:10px}
+.action-row-bottom .big-btn{flex:1;font-size:.75rem;padding:8px;margin-top:0;margin-bottom:0}
+#screen-quiz,#screen-results{display:none}
+#screen-quiz.active,#screen-results.active{display:block}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted);margin-bottom:8px}
+#timer-badge{font-weight:600;font-size:.8rem;background:rgba(255,255,255,0.05);padding:2px 12px;border-radius:30px;border:1px solid var(--border-card)}
+body.light #timer-badge{background:#f0f0f0;border-color:#ccc}
+#timer-badge.warn{background:rgba(255,213,79,0.15);border-color:var(--accent);color:var(--accent)}
+#timer-badge.danger{background:rgba(239,83,80,0.2);border-color:var(--danger);color:var(--danger);animation:pulse .7s infinite alternate}
+@keyframes pulse{0%{opacity:1}100%{opacity:.5}}
+.progress-wrap{background:rgba(255,255,255,0.06);border-radius:30px;height:4px;overflow:hidden;margin-bottom:12px}
+body.light .progress-wrap{background:#ddd}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:0%;transition:width .3s}
+body.light .progress-bar{background:linear-gradient(90deg,#1565c0,#f9a825)}
+.grid-toggle-btn{background:rgba(255,255,255,0.06);border:1px solid var(--border-card);color:var(--primary);padding:3px 10px;border-radius:20px;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600;transition:.2s}
+body.light .grid-toggle-btn{background:#e0f7fa;border-color:#b2ebf2;color:#0077a3}
+.grid-toggle-btn:hover{background:rgba(0,212,255,0.15)}
+#questions-grid-container{margin-bottom:12px;padding:12px;background:rgba(0,0,0,0.2);border-radius:12px;border:1px solid var(--border-card);display:none}
+body.light #questions-grid-container{background:#f8fafc;border-color:#ddd}
+#questions-grid-container.show{display:block}
+.grid-title{font-size:.75rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;max-height:160px;overflow-y:auto;padding-right:2px}
+.grid-btn{width:100%;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.8rem;font-weight:700;border:1px solid var(--border-card);background:rgba(255,255,255,0.03);color:var(--muted);cursor:pointer;transition:all .15s}
+body.light .grid-btn{background:#fff;border-color:#ccc;color:#333}
+.grid-btn:hover{border-color:var(--primary);color:var(--primary)}
+.grid-btn.current{border:2px solid var(--primary)!important;box-shadow:0 0 10px rgba(0,212,255,0.4);font-weight:900}
+.grid-btn.answered-correct{background:rgba(52,211,153,0.15)!important;border-color:var(--success)!important;color:var(--success)!important}
+body.light .grid-btn.answered-correct{background:#e8f5e9!important;border-color:#2e7d32!important;color:#2e7d32!important}
+.grid-btn.answered-wrong{background:rgba(239,83,80,0.15)!important;border-color:var(--danger)!important;color:var(--danger)!important}
+body.light .grid-btn.answered-wrong{background:#ffebee!important;border-color:#c62828!important;color:#c62828!important}
+.q-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.q-tag{display:inline-block;background:rgba(79,195,247,0.10);color:var(--primary);font-size:.65rem;font-weight:700;padding:2px 12px;border-radius:30px;border:1px solid rgba(79,195,247,0.06)}
+body.light .q-tag{background:#e3f2fd;color:#1565c0;border-color:#bbdefb}
+.q-en{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.6;direction:ltr;text-align:left;word-wrap:break-word}
+.q-ar{font-size:.9rem;color:var(--muted);margin-bottom:14px;line-height:1.7;direction:rtl;text-align:right;word-wrap:break-word}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;align-items:center;gap:8px;border:1px solid var(--border-card);border-radius:12px;padding:10px 14px;cursor:pointer;transition:all .15s;background:rgba(255,255,255,0.02);direction:ltr}
+body.light .option{background:#fff;border-color:#ccc}
+.option .opt-en{font-weight:600;color:var(--text);font-size:.9rem;flex:1;direction:ltr;text-align:left}
+.option .opt-ar{color:var(--muted);font-size:.8rem;direction:rtl;text-align:right;flex:1}
+.option .mark{font-size:1.1rem;width:24px;text-align:center;flex-shrink:0}
+.option.selected{border-color:var(--primary);background:rgba(79,195,247,0.06)}
+body.light .option.selected{border-color:#1565c0;background:#e3f2fd}
+.option.correct{border-color:var(--success);background:rgba(102,187,106,0.08)}
+body.light .option.correct{border-color:#2e7d32;background:#e8f5e9}
+.option.wrong{border-color:var(--danger);background:rgba(239,83,80,0.08)}
+body.light .option.wrong{border-color:#c62828;background:#ffebee}
+.option.disabled{cursor:default;opacity:.8}
+.feedback-box{margin-top:12px;padding:12px;border-radius:12px;font-size:.85rem;line-height:1.6}
+.feedback-box.correct{background:rgba(102,187,106,0.08);border:1px solid rgba(102,187,106,0.15);color:#a7f3d0}
+body.light .feedback-box.correct{background:#e8f5e9;border-color:#2e7d32;color:#000}
+.feedback-box.wrong{background:rgba(239,83,80,0.08);border:1px solid rgba(239,83,80,0.15);color:#fecaca}
+body.light .feedback-box.wrong{background:#ffebee;border-color:#c62828;color:#000}
+.feedback-box .fb-title{font-weight:700;margin-bottom:4px}
+.nav-row{display:flex;gap:8px;margin-top:12px}
+.nav-row .big-btn{flex:1;margin-top:0;margin-bottom:0;font-size:.85rem;padding:10px}
+.score-circle{width:120px;height:120px;border-radius:50%;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--primary) calc(var(--pct)*1%),rgba(255,255,255,0.04) 0);position:relative}
+body.light .score-circle{background:conic-gradient(#1565c0 calc(var(--pct)*1%),#e0e0e0 0)}
+.score-circle::before{content:"";position:absolute;width:90px;height:90px;background:var(--bg1);backdrop-filter:blur(4px);border-radius:50%;opacity:.85}
+body.light .score-circle::before{background:#fff;opacity:.9}
+.score-circle .pct{position:relative;font-size:1.8rem;font-weight:900;color:#fff}
+body.light .score-circle .pct{color:#000}
+.score-circle .lbl{position:relative;font-size:.7rem;color:var(--muted)}
+.mistake-item{border:1px solid var(--border-card);border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(255,255,255,0.02)}
+body.light .mistake-item{background:#fff;border-color:#ccc}
+.mistake-item .m-q{font-weight:700;margin-bottom:2px;direction:ltr;text-align:left}
+.mistake-item .m-you{color:var(--danger);font-size:.8rem}
+body.light .mistake-item .m-you{color:#c62828}
+.mistake-item .m-correct{color:var(--success);font-size:.8rem}
+body.light .mistake-item .m-correct{color:#2e7d32}
+.mistake-toggle{background:none;border:1px solid var(--border-card);border-radius:8px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:.75rem;margin-top:6px}
+body.light .mistake-toggle{border-color:#ccc;color:#000}
+.mistake-detail{margin-top:10px;border:1px solid var(--border-card);border-radius:10px;padding:12px;background:rgba(255,255,255,0.03);direction:ltr;text-align:left}
+body.light .mistake-detail{background:#f9f9f9;border-color:#ccc}
+.mistake-detail .opt-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-card)}
+body.light .mistake-detail .opt-row{border-color:#ddd}
+.mistake-detail .opt-row:last-child{border-bottom:none}
+.mistake-detail .opt-label{flex:1}
+.mistake-detail .opt-status{font-size:1rem;margin-left:8px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.7rem;margin-top:20px;margin-bottom:8px;opacity:.6}
+footer .name{color:var(--primary);font-weight:700}
+body.light footer .name{color:#1565c0}
+.word-en{display:inline-block;cursor:default;transition:background .15s,transform .1s;padding:1px 2px;border-radius:4px;direction:ltr}
+.word-en:active{background:rgba(79,195,247,0.15);transform:scale(.97)}
+body.light .word-en:active{background:#bbdefb}
+.word-en.speaking{background:rgba(255,213,79,0.25);box-shadow:0 0 10px rgba(255,213,79,0.2)}
+body.light .word-en.speaking{background:#fff9c4}
+.speech-hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);color:#fff;padding:6px 18px;border-radius:30px;font-size:.8rem;pointer-events:none;opacity:0;transition:opacity .3s;z-index:999;border:1px solid rgba(255,255,255,0.1)}
+body.light .speech-hint{background:#f0f0f0;color:#000;border-color:#ccc}
+.speech-hint.show{opacity:1}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.25);transform:scale(0);animation:rippleAnim .5s linear;pointer-events:none}
+body.light .ripple{background:rgba(0,0,0,0.1)}
+@keyframes rippleAnim{to{transform:scale(3);opacity:0}}
+@media(max-width:480px){body{padding:8px 6px}.app{max-width:100%}.top-header h1{font-size:1.5rem}.card{padding:12px 10px}.action-icon{padding:4px 8px;min-width:44px}.action-icon .icon{font-size:1.2rem}.q-en{font-size:.9rem}.q-ar{font-size:.8rem}.option{padding:8px 10px}.big-btn{font-size:.85rem;padding:10px}.score-circle{width:100px;height:100px}.score-circle::before{width:75px;height:75px}.score-circle .pct{font-size:1.5rem}.progress-ring{width:56px;height:56px}.progress-ring svg{width:56px;height:56px}}
+.tf-badge{display:inline-block;font-size:.6rem;font-weight:700;padding:1px 8px;border-radius:12px;margin-right:6px;background:rgba(79,195,247,0.15);color:var(--primary)}
+body.light .tf-badge{background:#e3f2fd;color:#1565c0}
+
+/* PDF Modal */
+.pdf-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.pdf-modal-backdrop.show{display:flex}
+.pdf-modal{width:100%;max-width:440px;background:#111827;border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:18px 16px;color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+body.light .pdf-modal{background:#fff;border-color:#ccc;color:#000}
+.pdf-modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-card)}
+.pdf-modal-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--primary)}
+.pdf-modal-title i{color:var(--danger)}
+.pdf-modal-close{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px}
+.pdf-modal-close:hover{color:var(--danger)}
+.pdf-modal-sub{font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.pdf-opt-group{margin-bottom:12px}
+.pdf-opt-label{font-size:.78rem;font-weight:700;margin-bottom:6px;display:block;color:var(--text)}
+.pdf-radio-list{display:flex;flex-direction:column;gap:6px}
+.pdf-radio-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border-card);border-radius:10px;cursor:pointer;font-size:.82rem;background:rgba(255,255,255,0.03)}
+body.light .pdf-radio-item{background:#f8fafc;border-color:#ddd}
+.pdf-radio-item input{accent-color:var(--primary);cursor:pointer}
+.pdf-check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border-card);border-radius:10px;cursor:pointer;font-size:.82rem;background:rgba(255,255,255,0.03)}
+body.light .pdf-check-row{background:#f8fafc;border-color:#ddd}
+.pdf-check-row input{accent-color:var(--primary);width:16px;height:16px}
+.pdf-progress-wrap{display:none;margin:10px 0 12px;padding:10px;border-radius:10px;background:rgba(79,195,247,0.08);border:1px solid rgba(79,195,247,0.2)}
+.pdf-progress-wrap.show{display:block}
+.pdf-progress-text{font-size:.78rem;margin-bottom:6px;font-weight:700;color:var(--primary);text-align:center}
+.pdf-progress-track{height:6px;border-radius:10px;background:rgba(255,255,255,0.1);overflow:hidden}
+body.light .pdf-progress-track{background:#e0e0e0}
+.pdf-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--success));transition:width .2s}
+.pdf-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pdf-actions .big-btn{margin-bottom:0;padding:11px;font-size:.9rem}
+
+/* Print / PDF Sheet Styling (7 Questions Per Page) */
+#print-area{display:none;background:#fff;color:#111;direction:rtl;font-family:"Tahoma","Segoe UI","Cairo",sans-serif}
+.pdf-page-box{width:794px;min-height:1123px;background:#fff;color:#111;padding:18px 24px;font-family:"Tahoma","Segoe UI","Cairo",sans-serif;direction:rtl;display:flex;flex-direction:column;justify-content:space-between}
+.pdf-page-body{flex:1}
+.pdf-doc-header{border:1.5px solid #1565c0;border-radius:8px;padding:7px 12px;margin-bottom:7px;background:#f0f7ff;text-align:center}
+.pdf-doc-header h2{font-size:14px;color:#0d47a1;margin-bottom:2px}
+.pdf-doc-header .pdf-sec-name{font-size:11.5px;font-weight:700;color:#1e293b;margin-bottom:2px}
+.pdf-doc-header .pdf-meta{font-size:9.5px;color:#475569}
+.pdf-q-card{border:1px solid #cbd5e1;border-radius:7px;padding:5px 8px;margin-bottom:5px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.pdf-q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;font-size:9px;color:#475569}
+.pdf-q-badges{display:flex;gap:4px;align-items:center}
+.pdf-badge{padding:1px 6px;border-radius:8px;font-weight:700;font-size:8.5px;background:#e0f2fe;color:#0369a1}
+.pdf-q-en{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:11px;font-weight:700;color:#0f172a;line-height:1.3;margin-bottom:2px}
+.pdf-q-ar{direction:rtl;text-align:right;unicode-bidi:isolate;font-size:10px;color:#334155;line-height:1.3;margin-bottom:4px}
+.pdf-opts{display:flex;flex-direction:column;gap:2.5px}
+.pdf-opt{display:flex;flex-direction:row;direction:ltr;align-items:flex-start;justify-content:space-between;gap:10px;padding:2.5px 6px;border:1px solid #e2e8f0;border-radius:5px;background:#f8fafc;font-size:10px;line-height:1.25}
+.pdf-opt.correct{background:#ecfdf5;border-color:#10b981;color:#065f46;font-weight:700}
+.pdf-opt-en{direction:ltr;text-align:left;unicode-bidi:isolate;flex:1}
+.pdf-opt-ar{direction:rtl;text-align:right;unicode-bidi:isolate;flex:1;color:#475569}
+.pdf-opt.correct .pdf-opt-ar{color:#065f46}
+.pdf-explain{margin-top:3px;padding:3px 6px;background:#fffbeb;border:1px solid #fde68a;border-radius:5px;font-size:9.5px;color:#78350f;direction:rtl;text-align:right;line-height:1.25}
+.pdf-page-footer{margin-top:6px;padding-top:4px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:9px;color:#64748b}
+.pdf-key-title{font-size:14px;font-weight:800;color:#0d47a1;margin:6px 0 8px;border-bottom:2px solid #1565c0;padding-bottom:4px}
+.pdf-key-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;direction:ltr}
+.pdf-key-item{border:1px solid #cbd5e1;border-radius:5px;padding:4px 6px;font-size:10.5px;background:#f8fafc;text-align:center;font-weight:700;color:#0f172a}
+
+@media print {
+  @page{size:A4;margin:6mm}
+  body{background:#fff!important;color:#000!important;padding:0!important;display:block!important}
+  .app,.pdf-modal-backdrop,#speech-hint{display:none!important}
+  #print-area{display:block!important;width:100%}
+  .pdf-page-box{width:100%;min-height:auto;padding:0;display:block;break-after:page;page-break-after:always}
+  .pdf-page-box:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top-header"><h1> استعِن باللَّهِ ولا تعجِزْ ♥️ </h1><div class="sub">Communication in Nursing </div><div class="creator"><i class="fas fa-user-nurse"></i> Created by <span class="name">MR. YASSIN THARWAT</span></div></div>
+<div class="theme-toggle-wrap"><div class="theme-toggle" id="themeToggle"><button class="active" data-theme="dark" onclick="setTheme('dark')"><i class="fas fa-moon"></i></button><button data-theme="light" onclick="setTheme('light')"><i class="fas fa-sun"></i></button></div></div>
+
+<div id="main-screen">
+<div class="card"><div class="card-title"><i class="fas fa-sliders-h"></i> الإجراءات</div>
+<div class="action-icons">
+<div class="action-icon active" data-target="modeOptions" onclick="toggleOptions('modeOptions')"><span class="icon">🎯</span><span class="label">المذاكرة</span></div>
+<div class="action-icon" data-target="orderOptions" onclick="toggleOptions('orderOptions')"><span class="icon">🔀</span><span class="label">الترتيب</span></div>
+<div class="action-icon" data-target="langOptions" onclick="toggleOptions('langOptions')"><span class="icon">🌐</span><span class="label">اللغة</span></div>
+<div class="action-icon" data-target="timerOptions" onclick="toggleOptions('timerOptions')"><span class="icon">⏱️</span><span class="label">المؤقت</span></div>
+</div>
+<div id="modeOptions" class="sub-options show"><button class="action-btn active" data-mode="practice" onclick="selectMode('practice')">تدريب</button><button class="action-btn" data-mode="test" onclick="selectMode('test')">اختبار</button></div>
+<div id="orderOptions" class="sub-options"><button class="action-btn active" data-order="device" onclick="selectOrder('device')">بالترتيب</button><button class="action-btn" data-order="random" onclick="selectOrder('random')">عشوائي</button></div>
+<div id="langOptions" class="sub-options"><button class="action-btn active" data-translate="yes" onclick="selectTranslate('yes')">ترجمة</button><button class="action-btn" data-translate="no" onclick="selectTranslate('no')">EN</button></div>
+<div id="timerOptions" class="sub-options"><button class="action-btn active" data-timer="0" onclick="selectTimer(0)">تثبيت</button><button class="action-btn" data-timer="5" onclick="selectTimer(5)">5s</button><button class="action-btn" data-timer="10" onclick="selectTimer(10)">10s</button></div>
+</div>
+
+<div class="card"><div class="card-title"><span><i class="fas fa-layer-group"></i> المحاضرات المختارة</span><div class="card-title-actions"><button class="pdf-all-btn" type="button" onclick="openPdfModalForSelected()" title="تحميل المحاضرات المختارة PDF"><i class="fas fa-file-pdf"></i> PDF المحدد</button><button class="select-all-btn" id="selectAllBtn" onclick="toggleAllSections()">إلغاء الكل</button></div></div><div id="section-list" class="section-list"></div>
+<div id="section-explanation"><div class="explain-header"><h3 id="explain-title"></h3><div class="explain-controls"><button class="lang-btn active" data-lang="ar" onclick="setExplainLang('ar')">🇪🇬 عربي</button><button class="lang-btn" data-lang="en" onclick="setExplainLang('en')">🇬🇧 English</button><button class="close-explain" onclick="closeExplanation()"><i class="fas fa-times"></i></button></div></div><div id="explain-text" class="ar"></div></div></div>
+
+<button class="big-btn" onclick="startQuiz()"><i class="fas fa-play"></i> ابدأ المذاكرة</button>
+
+<div class="card" id="progressCard"><div class="card-title"><i class="fas fa-chart-line"></i> تقدمك</div>
+<div class="progress-stats"><div class="progress-ring"><svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" id="progressCircle" cx="35" cy="35" r="28" stroke-dashoffset="176"/></svg><div class="center-text" id="progressPercent">0<small>%</small></div></div>
+<div class="stats-row" style="flex:1;margin:0;"><div class="stat"><div class="num" id="statAttempted">0</div><div class="lbl">تم حله</div></div><div class="stat"><div class="num" id="statCorrect">0</div><div class="lbl">صح</div></div><div class="stat"><div class="num" id="statWrong">0</div><div class="lbl">غلط</div></div></div></div>
+<div class="weak-link" id="weakLink" onclick="startWeakSectionQuiz()"><i class="fas fa-lightbulb"></i> أضعف نقطة: <span id="weakSectionName">-</span> (<span id="weakSectionRate">0%</span>)</div>
+<div class="action-row-bottom"><button class="big-btn warn" onclick="reviewMistakes()"><i class="fas fa-undo-alt"></i> راجع أخطائي</button><button class="big-btn secondary" onclick="resetProgress()"><i class="fas fa-trash-alt"></i> تصفير</button></div></div>
+</div>
+
+<div id="screen-quiz">
+<div class="quiz-meta">
+  <span id="quiz-position"><i class="fas fa-question-circle"></i> 1 / 10</span>
+  <span id="timer-badge" class="hidden"><i class="fas fa-hourglass-half"></i> 30</span>
+  <span id="quiz-score"><i class="fas fa-check-circle" style="color:var(--success);"></i> 0 <i class="fas fa-times-circle" style="color:var(--danger);margin-right:6px;"></i> 0</span>
+</div>
+<div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+<div id="questions-grid-container">
+  <div class="grid-title">
+    <span><i class="fas fa-th"></i> انتقل مباشرة لأي سؤال:</span>
+    <span style="font-size:0.65rem; color:var(--muted);"><span style="color:var(--success);">صح</span> | <span style="color:var(--danger);">غلط</span></span>
+  </div>
+  <div class="q-grid" id="q-grid-buttons"></div>
+</div>
+
+<div class="card">
+  <div class="q-header">
+    <div class="q-tag" id="q-section-tag"><i class="fas fa-tag"></i> المحاضرة</div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="grid-toggle-btn" id="btn-toggle-trans" onclick="toggleQuizTranslation()"><i class="fas fa-language"></i> ترجمة</button>
+      <button class="grid-toggle-btn" id="btn-toggle-grid" onclick="toggleQuestionsGrid()"><i class="fas fa-th-large"></i> شبكة الأسئلة</button>
+    </div>
+  </div>
+  <div class="q-en" id="q-en"></div>
+  <div class="q-ar" id="q-ar"></div>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="feedback-box hidden"></div>
+  <div class="nav-row">
+    <button class="big-btn secondary" id="btn-quit" onclick="quitQuiz()" style="flex:0 0 60px;"><i class="fas fa-sign-out-alt"></i></button>
+    <button class="big-btn secondary" id="btn-prev" onclick="previousQuestion()" disabled><i class="fas fa-arrow-right"></i></button>
+    <button class="big-btn" id="btn-next" onclick="nextQuestion()" disabled><i class="fas fa-arrow-left"></i> التالي</button>
+  </div>
+</div>
+</div>
+
+<div id="screen-results"><div class="card" style="text-align:center;"><div class="card-title" style="border:none;text-align:center;padding:0;"><i class="fas fa-trophy" style="color:var(--accent);"></i> نتيجتك</div><div class="score-circle" id="score-circle" style="--pct:0;"><div class="pct" id="result-pct">0%</div><div class="lbl">النسبة</div></div><div class="stats-row"><div class="stat"><div class="num" id="res-total">0</div><div class="lbl">إجمالي</div></div><div class="stat"><div class="num" id="res-correct" style="color:var(--success);">0</div><div class="lbl">صح</div></div><div class="stat"><div class="num" id="res-wrong" style="color:var(--danger);">0</div><div class="lbl">غلط</div></div></div><button class="big-btn" onclick="goHome()"><i class="fas fa-home"></i> الرئيسية</button><button class="big-btn warn hidden" id="btn-show-mistakes" onclick="showMistakesList()"><i class="fas fa-list-ul"></i> الأخطاء</button></div><div id="mistakes-list-wrap" class="card hidden"><div class="card-title"><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> أخطائك</div><div id="mistakes-list"></div></div></div>
+
+<div id="speech-hint" class="speech-hint"><i class="fas fa-volume-up"></i> جارٍ النطق...</div>
+<footer>Created by <span class="name">MR. YASSIN THARWAT</span></footer>
+</div>
+
+<!-- PDF Export Modal -->
+<div class="pdf-modal-backdrop" id="pdfModal" onclick="if(event.target===this)closePdfModal()">
+  <div class="pdf-modal">
+    <div class="pdf-modal-header">
+      <div class="pdf-modal-title"><i class="fas fa-file-pdf"></i> تحميل الأسئلة PDF</div>
+      <button class="pdf-modal-close" type="button" onclick="closePdfModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="pdf-modal-sub" id="pdfModalTargetInfo"></div>
+
+    <div class="pdf-opt-group">
+      <span class="pdf-opt-label">اختر نمط الملف (7 أسئلة في كل ورقة):</span>
+      <div class="pdf-radio-list">
+        <label class="pdf-radio-item">
+          <input type="radio" name="pdfAnswerMode" value="solved" checked />
+          <span>بنك أسئلة محلول (بالإجابات الصحيحة والشرح)</span>
+        </label>
+        <label class="pdf-radio-item">
+          <input type="radio" name="pdfAnswerMode" value="exam_key" />
+          <span>ورقة امتحان + مفتاح إجابة في نهاية الملف</span>
+        </label>
+        <label class="pdf-radio-item">
+          <input type="radio" name="pdfAnswerMode" value="exam_only" />
+          <span>ورقة امتحان فقط (بدون إجابات)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="pdf-opt-group">
+      <label class="pdf-check-row">
+        <input type="checkbox" id="pdfIncludeArabic" checked />
+        <span>تضمين الترجمة العربية للأسئلة والاختيارات</span>
+      </label>
+    </div>
+
+    <div class="pdf-progress-wrap" id="pdfProgressWrap">
+      <div class="pdf-progress-text" id="pdfProgressText">جارٍ تجهيز ملف PDF...</div>
+      <div class="pdf-progress-track"><div class="pdf-progress-fill" id="pdfProgressFill"></div></div>
+    </div>
+
+    <div class="pdf-actions">
+      <button class="big-btn danger" id="btnDirectPdf" type="button" onclick="generateDirectPdf()"><i class="fas fa-download"></i> تحميل ملف PDF مباشر</button>
+      <button class="big-btn secondary" id="btnPrintPdf" type="button" onclick="printAsPdf()"><i class="fas fa-print"></i> حفظ / طباعة عبر المتصفح (نصي)</button>
+      <button class="big-btn warn hidden" id="btnCancelPdf" type="button" onclick="cancelPdfGeneration()"><i class="fas fa-stop-circle"></i> إلغاء التحميل</button>
+    </div>
+  </div>
+</div>
+
+<!-- Print Area for Browser Save as PDF -->
+<div id="print-area"></div>
+
+<script>
+var L_PFX=["A) ","B) ","C) ","D) "];
+function M(en,opts,c,ex){return{en:en,options:opts.map(function(t,i){return{en:L_PFX[i]+t,correct:i===c}}),explain_ar:ex}}
+function T(en,tr,ex){return{en:en,options:[{en:"True",ar:"صواب",correct:!!tr},{en:"False",ar:"خطأ",correct:!tr}],explain_ar:ex||(tr?"صح.":"خطأ.")}}
+
+const ORIGINAL_BANK=[
+  {
+    name:"المحاضرة 1: Communication Basics & Principles",
+    nameEn:"المحاضرة الأولى - Lecture 1: Communication Basics & Principles",
+    questions:[
+      M("Communication is best defined as:",["The process of exchanging information, ideas, thoughts, feelings and meaning between two or more people","Speaking to patients only","Giving orders to staff","Writing nursing notes only"],0,"تبادل المعلومات والأفكار والمشاعر والمعنى بين شخصين أو أكثر."),
+      M("Communication in nursing is more than speaking. It also includes:",["Only using electronic systems","Listening, interpreting cues, checking understanding and documenting","Only giving instructions","Only nonverbal gestures"],1,"يشمل الاستماع وتفسير الإشارات والتحقق من الفهم والتوثيق."),
+      M("Which of the following is a purpose of communication in nursing?",["Replace nursing documentation","Reduce the nurse's workload only","Collect health information and provide emotional support","Avoid patient questions"],2,"من أغراضه جمع المعلومات وتقديم الدعم العاطفي."),
+      M("Before a dressing change, the nurse explains the procedure, asks if the patient has questions and checks understanding. What is the main benefit?",["Faster documentation","Avoiding consent","Reduced need for gloves","Reduced anxiety and improved cooperation"],3,"يقلل القلق ويحسن التعاون."),
+      M("Effective communication helps prevent errors associated with:",["Patient age","Incomplete or misunderstood information","Hospital size","Medication cost"],1,"الأخطاء المرتبطة بمعلومات ناقصة أو مفهومة خطأً."),
+      M("Which is an importance of communication in nursing?",["Replaces teamwork","Makes privacy unnecessary","Establishes trust between the nurse and patient","Eliminates the need for assessment"],2,"يبني الثقة بين الممرض والمريض."),
+      M("Communication helps patients by encouraging:",["Participation in decisions and self-care","Dependence on staff","Avoiding treatment","Silence"],0,"يشجع المشاركة في القرارات والرعاية الذاتية."),
+      T("Communication reduces fear and anxiety by providing clear information and emotional support.",1,"صح."),
+      T("Effective communication increases misunderstandings.",0,"خطأ؛ يساعد على منع سوء الفهم."),
+      T("Communication reduces teamwork and continuity of care.",0,"خطأ؛ يحسّن العمل الجماعي واستمرارية الرعاية."),
+      T("Communication can be verbal, nonverbal, written or electronic.",1,"صح."),
+      T("Communication means speaking only.",0,"خطأ؛ يشمل الاستماع والتفسير والتحقق والتوثيق."),
+      T("Effective communication supports safe care and builds trust.",1,"صح."),
+      T("Communication in nursing is limited to the nurse-patient relationship only.",0,"خطأ؛ يشمل الأسرة والزملاء والفريق الصحي."),
+      T("Communication is a basic human activity and an essential professional skill in nursing.",1,"صح."),
+      M("Which is the correct list of elements of the communication process?",["Sender, message, receiver only","Sender, noise, hospital, receiver","Sender, encoding, message, channel, receiver, decoding, feedback, noise","Message, patient, doctor, nurse"],2,"عناصر عملية التواصل."),
+      M("The process of converting thoughts into a message is:",["Encoding","Decoding","Feedback","Noise"],0,"الترميز."),
+      M("The process of interpreting the message by the receiver is:",["Noise","Decoding","Channel","Encoding"],1,"فك الترميز."),
+      M("Any interference that distorts the message is called:",["Feedback","Encoding","Channel","Noise"],3,"التشويش."),
+      M("The receiver's response that shows the message was understood is:",["Channel","Encoding","Feedback","Message"],2,"التغذية الراجعة."),
+      M("Oral communication allows:",["Permanent records","Rapid feedback","Delayed response","Silent reading"],1,"يتيح تغذية راجعة سريعة."),
+      M("Nursing notes, care plans and leaflets are examples of:",["Oral communication","Noise","Nonverbal communication","Written communication"],3,"التواصل المكتوب."),
+      M("Facial expression, eye contact, posture, gestures and touch are examples of:",["Nonverbal communication","Verbal communication","Written communication","Electronic communication"],0,"التواصل غير اللفظي."),
+      M("Electronic health records, telehealth and secure messaging are examples of:",["Informal communication","Oral communication","Electronic communication","Nonverbal communication"],2,"التواصل الإلكتروني."),
+      M("When using electronic communication, nurses must:",["Use any personal application","Avoid documentation","Share patient details freely","Use authorized systems and protect confidentiality"],3,"استخدام الأنظمة المعتمدة وحماية السرية."),
+      T("Nurses may use any messaging application to share clinical information.",0,"خطأ؛ يجب استخدام أنظمة معتمدة."),
+      T("Feedback is the medium through which the message is sent.",0,"خطأ؛ هذه القناة."),
+      T("Oral communication allows rapid feedback while written communication provides a record.",1,"صح."),
+      T("Encoding is converting thoughts into a message.",1,"صح."),
+      T("Decoding is converting thoughts into a message by the sender.",0,"خطأ؛ هذا الترميز."),
+      T("Nonverbal cues may have different meanings for different people and cultures.",1,"صح."),
+      T("Noise is any interference that distorts the message.",1,"صح."),
+      T("Nonverbal cues have the same meaning for all cultures.",0,"خطأ؛ تختلف حسب الثقافة والأشخاص."),
+      T("Nurses must verify recipients when using electronic communication.",1,"صح."),
+      T("Written communication allows immediate feedback and questions.",0,"خطأ؛ هذه ميزة التواصل الشفهي."),
+      M("Which 'C' means using language that the receiver can understand?",["Clear","Courteous","Concrete","Concise"],0,"واضح."),
+      M("Which 'C' means avoiding unnecessary words while including essential information?",["Complete","Concise","Coherent","Correct"],1,"موجز."),
+      M("Which 'C' means providing specific and meaningful details?",["Clear","Coherent","Courteous","Concrete"],3,"محدد."),
+      M("Which 'C' ensures facts and instructions are accurate?",["Concise","Correct","Complete","Courteous"],1,"صحيح."),
+      M("Which 'C' means including all information needed for the intended purpose?",["Complete","Clear","Concise","Coherent"],0,"كامل."),
+      M("Which 'C' means organizing information logically?",["Concrete","Correct","Coherent","Courteous"],2,"متماسك."),
+      M("Which 'C' means communicating respectfully?",["Courteous","Correct","Concise","Clear"],0,"مهذب."),
+      M("Instead of saying 'Don't worry. Everything will be fine,' the nurse should say:",["'Everything will be fine.'","'I understand your concern. We will assess your condition and explain the next steps.'","'You should not worry.'","'It is not serious.'"],1,"تجنب الطمأنة غير المدعومة."),
+      M("Instead of saying 'You should not have done that,' the nurse should say:",["'Why did you do that?'","'That was wrong.'","'Can you tell me what happened?'","'Next time be careful.'"],2,"تجنب اللغة الحكمية."),
+      T("Concise communication avoids unnecessary words while including essential information.",1,"صح."),
+      T("Coherent means providing specific and meaningful details.",0,"خطأ؛ هذا محدد (Concrete)."),
+      T("Complete means avoiding all details.",0,"خطأ؛ تشمل كل المعلومات اللازمة للغرض."),
+      T("Nurses should adapt communication to the patient's age, language and health literacy.",1,"صح."),
+      T("Courteous communication means communicating respectfully.",1,"صح."),
+      T("Nurses should give unsupported reassurance such as 'Everything will be fine'.",0,"خطأ؛ تتجنب الطمأنة غير المدعومة."),
+      T("Nurses should listen actively and avoid unnecessary interruptions.",1,"صح."),
+      T("Nurses should use judgmental language to correct patients.",0,"خطأ؛ تتجنب اللغة الحكمية."),
+      M("Fear, anger, anxiety, grief and embarrassment are:",["Cultural factors","Organizational factors","Environmental factors","Psychological factors"],3,"عوامل نفسية."),
+      M("A patient who had a painful procedure previously feels afraid of another one. This is an example of:",["Personal and psychological factors","Physiological factors","Environmental factors","Organizational factors"],0,"تجارب سابقة وخوف."),
+      M("Pain, fatigue and shortness of breath are:",["Cultural factors","Professional factors","Physiological factors","Environmental factors"],2,"عوامل فسيولوجية."),
+      M("Noise, interruptions and lack of privacy are:",["Cultural factors","Psychological factors","Physiological factors","Environmental factors"],3,"عوامل بيئية."),
+      M("Different meanings of gestures and eye contact are:",["Professional factors","Cultural factors","Environmental factors","Physiological factors"],1,"عوامل ثقافية."),
+      M("Use of medical jargon and failure to check understanding are:",["Physiological factors","Personal factors","Professional and organizational factors","Environmental factors"],2,"عوامل مهنية وتنظيمية."),
+      M("Heavy workload and incomplete handover belong to:",["Professional and organizational factors","Psychological factors","Physiological factors","Cultural factors"],0,"عوامل مهنية وتنظيمية."),
+      T("Illness or medication effects on alertness are physiological factors.",1,"صح."),
+      T("Time pressure and heavy workload can affect communication.",1,"صح."),
+      T("Language differences are environmental factors.",0,"خطأ؛ عوامل ثقافية ولغوية."),
+      T("Education and health literacy have no effect on communication.",0,"خطأ؛ هي عوامل شخصية مؤثرة."),
+      T("Different beliefs about illness and personal space are cultural factors.",1,"صح."),
+      T("Noise and lack of privacy affect communication.",1,"صح."),
+      T("Hearing, vision and speech difficulties are cultural factors.",0,"خطأ؛ عوامل فسيولوجية."),
+      T("Uncomfortable surroundings do not influence communication.",0,"خطأ؛ هي عوامل بيئية مؤثرة."),
+      M("Giving full attention to the speaker, observing cues and responding to the meaning of the message is:",["Silence","Summarizing","Clarification","Active listening"],3,"الاستماع النشط."),
+      M("A question that encourages a detailed response is:",["Closed-ended question","Open-ended question","Rhetorical question","Leading question"],1,"سؤال مفتوح."),
+      M("Which is an example of a closed-ended question?",["'Tell me about your pain.'","'What worries you?'","'Do you have a fever?'","'How have you been feeling since yesterday?'"],2,"سؤال مغلق."),
+      M("Which is an example of an open-ended question?",["'How have you been feeling since yesterday?'","'Did you sleep?'","'Do you have a fever?'","'Are you in pain?'"],0,"سؤال مفتوح."),
+      M("'When you say dizzy, do you mean the room spins or that you feel faint?' is an example of:",["Reflection","Clarification","Summarizing","Silence"],1,"توضيح."),
+      M("'You seem worried about returning home.' is an example of:",["Clarification","Summarizing","Closed question","Reflection"],3,"انعكاس المشاعر."),
+      M("Reviewing the main points to check shared understanding is:",["Empathy","Silence","Summarizing","Reflection"],2,"التلخيص."),
+      M("'I can understand why waiting for the results feels stressful.' is:",["Empathy","Closed question","Summarizing","Clarification"],0,"تعاطف."),
+      M("Silence allows the patient to:",["Leave","Think or express emotion without pressure","Stop treatment","Avoid answering"],1,"يتيح الوقت للتفكير والتعبير."),
+      T("Silence allows time to think or express emotion without pressure.",1,"صح."),
+      T("Closed-ended questions seek specific answers and are useful for focused assessment.",1,"صح."),
+      T("Open-ended questions can usually be answered by yes or no.",0,"خطأ؛ تشجع على استجابة تفصيلية."),
+      T("Clarification checks the meaning of an unclear statement.",1,"صح."),
+      T("Empathy means ignoring the patient's feelings to stay objective.",0,"خطأ؛ تعني الاعتراف بتجربة المريض ومحاولة فهمها."),
+      T("Active listening means interrupting often to give advice.",0,"خطأ؛ إعطاء الانتباه الكامل ومراقبة الإشارات."),
+      T("Summarizing reviews the main points to check shared understanding.",1,"صح."),
+      T("Reflection reviews the main points of the conversation.",0,"خطأ؛ هذا التلخيص.")
+    ]
+  },
+  {
+    name:"المحاضرة 2: Verbal & Nonverbal Communication",
+    nameEn:"المحاضرة الثانية - Lecture 2: Verbal & Nonverbal Communication",
+    questions:[
+      M("Verbal communication is:",["Silence","Gestures only","Facial expression","The exchange of information through words, oral or written"],3,"التواصل اللفظي هو تبادل المعلومات بالكلمات."),
+      M("A message is most effective when:",["Only words are used","The nurse speaks loudly","Verbal and nonverbal signals are consistent, respectful and culturally appropriate","Nonverbal signals contradict words"],2,"عندما تتسق الإشارات اللفظية وغير اللفظية."),
+      M("Which is an advantage of oral communication?",["Permanent clinical record","No noise","No misinterpretation","Immediate feedback and the chance to ask questions"],3,"تغذية راجعة فورية."),
+      M("Which is a limitation of oral communication?",["Information may be forgotten or misunderstood","It allows no questions","It cannot build rapport","It requires writing"],0,"قد تُنسى أو يُساء فهمها."),
+      M("Which is part of effective oral communication?",["Using medical jargon","Introducing yourself and confirming patient identity according to policy","Interrupting the patient","Speaking very fast"],1,"التعريف بالنفس والتأكد من هوية المريض."),
+      M("When speaking to patients, the nurse should use:",["Abbreviations","Complex terms","Short, clear sentences and familiar words","Long technical sentences"],2,"جمل قصيرة وكلمات مألوفة."),
+      M("When necessary, the nurse should:",["Speak louder only","Use an interpreter or communication aid","Skip the explanation","Ask a stranger to translate"],1,"استخدام مترجم أو وسيلة مساعدة."),
+      M("Face-to-face conversation, telephone calls and bedside handover are:",["Oral communication","Written communication","Nonverbal communication","Electronic only"],0,"التواصل الشفهي."),
+      T("Nurses should give the patient time to respond and ask questions.",1,"صح."),
+      T("Noise and interruptions improve attention in oral communication.",0,"خطأ؛ تقلل الانتباه."),
+      T("Nurses should summarize key information without verifying understanding.",0,"خطأ؛ يلخصون ويتحققون من الفهم."),
+      T("Nurses should explain the purpose of the conversation.",1,"صح."),
+      T("Tone or wording may be misinterpreted in oral communication.",1,"صح."),
+      T("Nurses should use medical jargon without explanation.",0,"خطأ؛ تُجنّب المصطلحات أو تُشرح."),
+      T("Oral communication provides immediate feedback.",1,"صح."),
+      T("A verbal message alone provides a permanent clinical record.",0,"خطأ؛ الرسالة الشفهية وحدها لا توفر سجلاً دائماً."),
+      M("Which is an example of written communication?",["Bedside handover","Nodding","Eye contact","Incident reports and discharge instructions"],3,"تقارير الحوادث وتعليمات الخروج."),
+      M("Documentation that records what was observed, reported, assessed or done is:",["Confidential","Accurate","Timely","Concise"],1,"دقيق."),
+      M("Documentation that uses understandable wording and approved abbreviations only is:",["Objective","Complete","Clear","Timely"],2,"واضح."),
+      M("Documentation that includes relevant findings, actions and patient responses is:",["Concise","Clear","Objective","Complete"],3,"كامل."),
+      M("Documentation made as soon as practicable according to policy is:",["Timely","Concise","Objective","Accurate"],0,"في الوقت المناسب."),
+      M("Documentation that distinguishes observable facts from opinions is:",["Clear","Complete","Objective","Timely"],2,"موضوعي."),
+      M("Which entry is more objective?",["'The patient declined the dressing change at 10:00 and stated, \"I am afraid it will hurt.\"'","'The patient was rude.'","'The patient was difficult and uncooperative.'","'The patient was lazy.'"],0,"التوثيق الموضوعي يصف الملاحظ بدل الأحكام."),
+      M("Documentation should be entered and shared through:",["Verbal messages only","Any application","Personal phones","Approved systems"],3,"أنظمة معتمدة."),
+      T("Accurate documentation records what was observed, reported, assessed or done.",1,"صح."),
+      T("Nurses may use any abbreviations in documentation.",0,"خطأ؛ يستخدمون الاختصارات المعتمدة فقط."),
+      T("Clinical documentation must follow institutional policy and professional standards.",1,"صح."),
+      T("Concise documentation includes as many irrelevant details as possible.",0,"خطأ؛ تتجنب التفاصيل غير المهمة."),
+      T("Objective documentation distinguishes observable facts from opinions.",1,"صح."),
+      T("Timely documentation is recorded as soon as practicable according to policy.",1,"صح."),
+      T("'The patient was difficult and uncooperative' is an objective entry.",0,"خطأ؛ هي عبارة حكمية."),
+      T("Confidential documentation can be shared through any system.",0,"خطأ؛ عبر الأنظمة المعتمدة فقط."),
+      M("Nonverbal communication is:",["Using written words","Transmission of meaning through behaviors and signals other than the literal words","Electronic messaging","Telephone conversation"],1,"نقل المعنى بسلوكيات غير الكلمات."),
+      M("Nonverbal communication may:",["Only contradict words","Only support words","Have no effect","Support, contradict, emphasize or replace spoken messages"],3,"قد تدعم أو تناقض أو تؤكد أو تحل محل الكلام."),
+      M("A patient says 'I am fine' but shows facial expressions of discomfort. The nurse should:",["Accept the words only","Explore the patient's feelings rather than assume","Ignore the face","End the conversation"],1,"يستكشف المشاعر بدلاً من الافتراض."),
+      M("Which statement about facial expression is correct?",["Do not assume a facial expression proves a particular emotion","It always proves emotion","It has no meaning","It is the same in all people"],0,"لا يُفترض أن تعبير الوجه يثبت انفعالاً محدداً."),
+      M("Eye contact may show attention, but:",["It is universal","It is rude always","Appropriate eye contact differs among people and cultures","It is not communication"],2,"يختلف بين الأفراد والثقافات."),
+      M("Facing the patient and adopting an attentive posture conveys:",["Disinterest","Anger","Fear","Interest"],3,"اهتمام."),
+      M("Touch must be:",["Avoided always","Appropriate, culturally sensitive and consistent with consent and professional boundaries","Used without permission","Used to control the patient"],1,"مناسب وحساس ثقافياً ويحترم الموافقة."),
+      M("A calm, gentle tone may help to:",["Reassure an anxious patient","Increase anxiety","Hide information","Stop communication"],0,"يطمئن المريض القلق."),
+      M("Before approaching a patient closely, the nurse should:",["Move closer immediately","Touch the patient","Explain and respect the patient's comfort and cultural preferences","Avoid speaking"],2,"يشرح ويحترم تفضيلات المريض الثقافية."),
+      T("Turning away from the patient may be perceived as disinterest.",1,"صح."),
+      T("A facial expression proves a particular emotion.",0,"خطأ؛ لا يُفترض ذلك."),
+      T("Nonverbal communication may support, contradict, emphasize or replace spoken messages.",1,"صح."),
+      T("Eye contact is appropriate in the same way for all people and cultures.",0,"خطأ؛ يختلف بين الأفراد والثقافات."),
+      T("Touch can comfort or assist care but must respect consent and boundaries.",1,"صح."),
+      T("Silence may provide time for reflection, emotion or response.",1,"صح."),
+      T("Nonverbal communication always has the same meaning in all cultures.",0,"خطأ؛ تعتمد على الثقافة والسياق."),
+      T("Appearance and identification have no effect on patient trust.",0,"خطأ؛ المظهر المهني والتعريف يدعمان الثقة."),
+      M("Some patients feel uncomfortable with prolonged eye contact. This is influenced by:",["Cultural norms and personal values","Pain","Age only","Disability"],0,"الأعراف الثقافية."),
+      M("A frightened child who cries or avoids eye contact is influenced by:",["Disability","Culture only","Setting only","Age and developmental stage"],3,"العمر والمرحلة النمائية."),
+      M("A patient in severe pain who frowns or becomes restless shows the effect of:",["Personality","Pain, fatigue, anxiety or acute illness","Setting","Culture"],1,"الألم والتعب والقلق."),
+      M("A patient with a hearing impairment may rely more on:",["Written orders only","Loud voices","Facial expressions and visual cues","Silence"],2,"تعبيرات الوجه والإشارات البصرية."),
+      M("A patient who appears anxious when discussing a serious diagnosis is affected by:",["Age only","Personality only","Culture only","The setting, relationship and topic"],3,"الموقف والعلاقة والموضوع."),
+      M("A quiet patient who prefers time to think before answering reflects:",["Disability","Setting","Individual personality and communication preferences","Culture"],2,"الشخصية وتفضيلات التواصل."),
+      T("Hearing or visual impairments do not influence communication.",0,"خطأ؛ تؤثر على التواصل."),
+      T("Pain and fatigue may change facial expressions, posture and behavior.",1,"صح."),
+      T("The setting and topic do not influence how nonverbal signals are expressed.",0,"خطأ؛ يؤثران."),
+      T("Cultural norms influence how people use and interpret eye contact, gestures, touch and personal space.",1,"صح."),
+      T("Individual personality affects how openly people express emotions.",1,"صح."),
+      T("Age and developmental stage do not affect how a person expresses emotions.",0,"خطأ؛ يؤثران."),
+      M("A good first step in effective communication is to:",["Avoid eye contact","Begin with a respectful greeting and introduce yourself","Start the procedure","Ask closed questions only"],1,"تحية محترمة والتعريف بالنفس."),
+      M("When providing important instructions, the nurse should confirm understanding using:",["Teach-back","Written notes only","Closed questions only","Silence"],0,"طريقة التعليم العكسي."),
+      M("Patient: 'The pain is not too bad' while grimacing and guarding the abdomen. The nurse should:",["Give analgesia without assessment","Point out the cues and ask the patient to tell more about the pain","Ignore the grimace","Accept the statement"],1,"يلاحظ الإشارات ويسأل عن الألم."),
+      M("The nurse assesses pain:",["Systematically rather than relying on appearance alone","Only after discharge","By the patient's words only","By appearance only"],0,"بشكل منهجي."),
+      M("A nurse nods while listening to a patient. This is:",["Verbal communication","Written communication","Nonverbal communication","Electronic communication"],2,"تواصل غير لفظي."),
+      M("A nurse documents the patient's response to treatment. This is:",["Verbal communication","Nonverbal communication","Oral communication","Written communication"],3,"تواصل مكتوب."),
+      M("A nurse uses a calm tone and open posture while explaining discharge instructions. This is:",["A combination of verbal and nonverbal communication","Written only","Nonverbal only","Verbal only"],0,"مزيج من اللفظي وغير اللفظي."),
+      M("A nurse pauses to allow a distressed patient to speak. This is:",["Electronic communication","Written communication","Verbal only","Nonverbal communication using silence together with active listening"],3,"صمت مع استماع نشط."),
+      T("Nurses should interpret nonverbal cues automatically without checking meaning.",0,"خطأ؛ يتحققون من المعنى."),
+      T("A nurse explaining a procedure in simple language is nonverbal communication.",0,"خطأ؛ تواصل لفظي."),
+      T("Nurses should check meaning rather than interpret cues automatically.",1,"صح."),
+      T("Nurses should allow pauses and observe the patient's response.",1,"صح."),
+      T("Nodding while listening is verbal communication.",0,"خطأ؛ تواصل غير لفظي."),
+      T("Nurses should position themselves far from the patient to avoid discomfort.",0,"خطأ؛ يحافظون على مسافة مناسبة وعلى مستوى مريح."),
+      T("Teach-back is used to confirm understanding of important instructions.",1,"صح."),
+      T("Documenting a patient's response to treatment is written communication.",1,"صح.")
+    ]
+  },
+  {
+    name:"المحاضرة 4: Therapeutic Communication Techniques",
+    nameEn:"المحاضرة الرابعة - Lecture 4: Therapeutic Communication Techniques",
+    questions:[
+      M("Therapeutic communication is:",["Social conversation","Documenting only","A patient-centered, purposeful method of interaction to build rapport, support emotional well-being and encourage problem-solving","Giving orders"],2,"تواصل هادف يتمحور حول المريض."),
+      M("One of the main ways nurses establish trust with patients is through:",["Documentation","Communication","Medication","Procedures"],1,"التواصل."),
+      M("Why is effective nurse-patient communication critical?",["Doctors are absent","Nurses work alone","Nurses are likely to have the most direct contact with patients","It is optional"],2,"لأن الممرضين الأكثر اتصالاً مباشراً بالمرضى."),
+      M("Therapeutic communication techniques prioritize:",["Hospital policy only","Speed of care","Cost","The physical, mental and emotional well-being of patients"],3,"رفاهية المريض الجسدية والنفسية والعاطفية."),
+      M("In therapeutic communication, nurses often use:",["Open-ended statements and questions, repeating information and silence","Closed questions only","Advice only","Orders"],0,"أسئلة مفتوحة وتكرار وصمت."),
+      M("While communicating therapeutically, nurses maintain:",["Distrust","Professional distance and objectivity","Emotional detachment only","Personal friendship"],1,"مسافة مهنية وموضوعية."),
+      T("Nurses use techniques such as open questions, repetition and silence to prompt patients to work through problems.",1,"صح."),
+      T("Nurses maintain professional distance and objectivity.",1,"صح."),
+      T("Nurses become close personal friends with patients.",0,"خطأ؛ يحافظون على المسافة المهنية."),
+      T("Therapeutic communication is patient-centered and purposeful.",1,"صح."),
+      T("Therapeutic communication is casual social conversation.",0,"خطأ؛ تواصل هادف."),
+      T("Nurses give patients the solution to every problem in therapeutic communication.",0,"خطأ؛ يشجعونهم على حل مشكلاتهم."),
+      M("Deliberate silence allows patients to:",["Think and process what comes next","Leave the conversation","Speak louder","Avoid treatment"],0,"يتيح للمرضى التفكير ومعالجة ما سيأتي."),
+      M("Who should break the silence?",["The nurse","The patient","The doctor","The family"],1,"يترك المريض يكسر الصمت."),
+      M("Acknowledging what patients say and affirming they were heard is:",["Confronting","Focusing","Accepting","Presenting reality"],2,"القبول."),
+      M("Acceptance:",["Means disagreement","Always means agreement","Means approval","Is not necessarily the same as agreement"],3,"القبول لا يعني الموافقة بالضرورة."),
+      M("Client: 'I hate taking all this medicine. It makes me feel numb.' Nurse (eye contact): 'Yes, I understand.' This is:",["Accepting","Confronting","Presenting reality","Giving recognition"],0,"قبول."),
+      M("Acknowledging a patient's behavior without an overt compliment is:",["Focusing","Giving recognition","Confronting","Accepting"],1,"إعطاء التقدير."),
+      M("Which statement is an example of giving recognition?",["'You should take them always.'","'Good job making the bed!'","'You are a perfect patient.'","'I noticed you took all of your medications.'"],3,"تلفت الانتباه للسلوك دون مجاملة صريحة."),
+      M("Why can a compliment sometimes be unhelpful?",["It is too long","It is illegal","It can be taken as condescending","It is rude"],2,"قد يُفهم على أنه استعلاء."),
+      T("Deliberate silence gives patients time and space to broach a new topic.",1,"صح."),
+      T("Patients who feel listened to are less likely to accept care.",0,"خطأ؛ يكونون أكثر تقبلاً."),
+      T("Patients who feel listened to are more receptive to care.",1,"صح."),
+      T("Recognition is giving a direct compliment about routine tasks.",0,"خطأ؛ دون مجاملة صريحة."),
+      T("Recognition highlights behavior without giving an overt compliment.",1,"صح."),
+      T("The nurse should always break the silence.",0,"خطأ؛ يترك المريض يكسر الصمت."),
+      T("Acceptance is not necessarily the same as agreement.",1,"صح."),
+      T("Accepting means agreeing with everything the patient says.",0,"خطأ؛ قبول ليس موافقة."),
+      M("Offering to sit with a patient for a few minutes is an example of:",["Focusing","Summarizing","Confronting","Offering self"],3,"تقديم الذات."),
+      M("Offering self shows patients that:",["The nurse is bored","They are valued and someone is willing to give them time and attention","The patient is ill","The nurse is free"],1,"أنهم موضع تقدير."),
+      M("Therapeutic communication is often most effective when:",["Patients direct the flow of conversation","The nurse leads all topics","The nurse gives advice","The conversation is short"],0,"عندما يوجه المرضى مجرى الحديث."),
+      M("'What's on your mind today?' is an example of:",["Confrontation","A closed question","A broad opening","Presenting reality"],2,"افتتاحية عامة."),
+      M("Client: 'I'm unsure of what to do next.' Nurse: 'Tell me more about your concerns.' This is:",["Open-ended question / general lead","Confrontation","Closed question","Summarizing"],0,"سؤال مفتوح/توجيه عام."),
+      M("Nodding and saying 'I see' are examples of:",["Summarizing","Confrontation","Active listening cues","Reality presentation"],2,"إشارات الإنصات النشط."),
+      M("'What happened next?' is an example of:",["Confrontation","A general lead","Voicing doubt","A closed question"],1,"توجيه عام."),
+      T("'Do you have a headache?' is a broad opening.",0,"خطأ؛ هذا سؤال مغلق."),
+      T("Active listening means interrupting to give advice.",0,"خطأ؛ تعني إبداء الاهتمام والتفاعل."),
+      T("Offering self helps boost patients' mood.",1,"صح."),
+      T("Active listening involves showing interest and acknowledging that you are listening.",1,"صح."),
+      T("Open questions give patients no keywords to open the discussion.",0,"خطأ؛ تقدم كلمات مفتاحية لفتح الحديث."),
+      T("General leads can propel the conversation forward.",1,"صح."),
+      T("Broad openings let patients decide what to talk about.",1,"صح."),
+      T("Offering self means giving gifts to patients.",0,"خطأ؛ يعني تقديم الوقت والاهتمام."),
+      M("'I'm not sure I understand. Can you explain it to me?' is:",["Focusing","Confronting","Making observations","Seeking clarification"],3,"طلب التوضيح."),
+      M("Client: 'I feel useless to everyone.' Nurse: 'I'm not sure I understand what you mean by useless...' This is:",["Presenting reality","Seeking clarification","Confronting","Offering hope"],1,"طلب التوضيح."),
+      M("Asking when certain events occurred in relation to other events is:",["Placing the event in time or sequence","Reflecting","Giving recognition","Voicing doubt"],0,"وضع الحدث في الزمن أو التسلسل."),
+      M("Placing events in sequence helps patients:",["Avoid talking","Forget events","Think about the sequence and remember something they otherwise wouldn't","Skip questions"],2,"يتذكرون ما لم يكونوا ليتذكروه."),
+      M("Nurse: 'You look tired today.' This is:",["Reflecting","Confronting","Seeking clarification","Making observations"],3,"إبداء الملاحظات."),
+      M("Observing that a patient hasn't been eating much may:",["Lead to discovery of a new symptom","Have no effect","Offend the patient","Stop communication"],0,"قد يكشف عرضاً جديداً."),
+      T("Seeking clarification helps ensure the nurse understands what is actually being said.",1,"صح."),
+      T("Observations about appearance or behavior can draw attention to problem areas.",1,"صح."),
+      T("Observing that a patient looks tired is never helpful.",0,"خطأ؛ قد يدفعه لشرح السبب."),
+      T("Making observations means giving advice to patients.",0,"خطأ؛ هي ملاحظات عن المظهر والسلوك."),
+      T("Placing the event in time forces patients to think about the sequence of events.",1,"صح."),
+      T("Seeking clarification means interrupting the patient to correct them.",0,"خطأ؛ يعني طلب توضيح ما هو غامض."),
+      M("Restructuring a client's distorted thoughts with valid information is:",["Focusing","Accepting","Presenting reality","Voicing doubt"],2,"عرض الواقع."),
+      M("Client: 'I can't go in that room; there are spiders on the walls.' Nurse: 'I see no evidence of spiders on the walls.' This is:",["Offering hope","Presenting reality","Focusing","Accepting"],1,"عرض الواقع."),
+      M("For patients with hallucinations, it helps to ask about them:",["By ignoring them","By laughing","Confrontationally","In an encouraging, non-judgmental way"],3,"بطريقة مشجعة وغير حكمية."),
+      M("'What do you hear now?' is an example of:",["Confronting","Summarizing","Encouraging descriptions of perception","Presenting reality"],2,"تشجيع وصف الإدراك."),
+      M("Nurse: 'It must have been difficult when you went through a divorce. How did you cope?' is:",["Summarizing","Confronting","Presenting reality","Encouraging comparisons"],3,"تشجيع المقارنات."),
+      M("Encouraging comparisons helps patients:",["Draw on past experience to discover solutions","Forget problems","Compare with others","Avoid problems"],0,"الاستفادة من التجارب السابقة."),
+      T("Encouraging comparisons means comparing patients with each other.",0,"خطأ؛ يقارنون بتجاربهم السابقة."),
+      T("Phrases like 'What do you hear now?' encourage descriptions of perception.",1,"صح."),
+      T("Presenting reality means agreeing with the client's hallucination.",0,"خطأ؛ تعرض الواقع بمعلومات صحيحة."),
+      T("Hallucinations should be discussed in a negative, judgmental way.",0,"خطأ؛ بطريقة مشجعة وغير حكمية."),
+      T("Presenting reality restructures distorted thoughts with valid information.",1,"صح."),
+      T("Encouraging comparisons helps patients use past experiences to solve current problems.",1,"صح."),
+      M("Summarizing demonstrates to patients that:",["The nurse is bored","The nurse was listening","The nurse is leaving","The nurse disagrees"],1,"يظهر أن الممرض كان يستمع."),
+      M("Ending a summary with 'Does that sound correct?' gives patients:",["A deadline","Medication","Instructions","Permission to make corrections"],3,"إذن بالتصحيح."),
+      M("Client: 'I don't like to take my medications because they make me tired and I gain weight.' Nurse: 'You haven't been taking your medications because of fatigue and weight gain. Is that correct?' This is:",["Offering hope","Summarizing","Focusing","Confronting"],1,"تلخيص."),
+      M("When patients ask the nurse for advice, 'reflecting' means:",["Asking patients what they think they should do","Referring to a doctor","Ignoring the question","Giving advice immediately"],0,"يسألهم ماذا يرون أنه ينبغي عمله."),
+      M("Reflecting encourages patients to:",["Avoid decisions","Depend on the nurse","Be accountable for their own actions and find solutions","Stop talking"],2,"تحمل مسؤولية أفعالهم."),
+      M("Rephrasing the client's words and key ideas to clarify their message is:",["Observing","Paraphrasing","Focusing","Confronting"],1,"إعادة الصياغة."),
+      M("Client: 'I've been way too busy today.' Nurse: 'Participating in the support groups today has kept you busy.' This is:",["Paraphrasing","Summarizing","Confronting","Voicing doubt"],0,"إعادة الصياغة."),
+      T("Paraphrasing rephrases the client's words to clarify their message.",1,"صح."),
+      T("Reflecting means giving patients direct advice about what to do.",0,"خطأ؛ يسألهم ما رأيهم."),
+      T("Paraphrasing means repeating the exact same words.",0,"خطأ؛ إعادة صياغة بكلمات أخرى."),
+      T("Reflecting encourages patients to come up with solutions themselves.",1,"صح."),
+      T("Summarizing means ending the conversation immediately.",0,"خطأ؛ تلخيص ما قاله المرضى."),
+      T("Summarizing allows the nurse to document conversations.",1,"صح."),
+      M("When a patient mentions something particularly important, the nurse can use:",["Accepting","Making observations","Voicing doubt","Focusing"],3,"التركيز."),
+      M("Why can nurses more easily pick out topics to focus on?",["They are doctors","They have more time","They are impartial observers","They ask closed questions"],2,"لأنهم مراقبون محايدون."),
+      M("Nurses should apply confrontation only:",["Never","When angry","At the first meeting","After they have established trust"],3,"بعد إقامة الثقة."),
+      M("Client: 'I haven't drunk much this year.' Nurse: 'Yesterday you told me that every weekend you drink so much you don't know where you are.' This is:",["Offering hope","Focusing","Confronting","Accepting"],2,"مواجهة."),
+      M("When used correctly, confrontation can help patients:",["Feel humiliated","Break destructive routines or understand the state of their situation","Stop treatment","Avoid problems"],1,"يكسرون الروتين المدمر."),
+      M("A gentler way to call attention to incorrect or delusional ideas is:",["Voicing doubt","Presenting reality","Accepting","Confronting"],0,"التعبير عن الشك."),
+      M("By expressing doubt, nurses can:",["Agree with the patient","Force patients to examine their assumptions","End the conversation","Offer humor"],1,"تجبر المرضى على فحص افتراضاتهم."),
+      T("Confrontation should be applied before trust is established.",0,"خطأ؛ بعد إقامة الثقة."),
+      T("Focusing prompts patients to discuss an important statement further.",1,"صح."),
+      T("Voicing doubt is a harsher method than confrontation.",0,"خطأ؛ أكثر لطفاً."),
+      T("Confrontation can be vital to care when used correctly.",1,"صح."),
+      T("Voicing doubt calls attention to incorrect or delusional ideas.",1,"صح."),
+      T("Focusing means changing the topic to something unrelated.",0,"خطأ؛ التركيز على ما ذكره المريض."),
+      M("Offering hope encourages the client to:",["Give up","Avoid treatment","Persevere and be resilient","Depend on others"],2,"المثابرة والمرونة."),
+      M("Nurse: 'I remember you shared how well you coped with difficult situations in the past.' This is:",["Paraphrasing","Focusing","Confronting","Offering hope"],3,"تقديم الأمل."),
+      M("Humor can:",["Lighten the mood and contribute to closeness and friendliness","Always offend","Stop communication","Replace treatment"],0,"يخفف المزاج ويقرب."),
+      M("The nurse must tailor humor to:",["The doctor's preference","Hospital policy","Her own sense of humor","The client's sense of humor"],3,"حس الدعابة لدى العميل."),
+      M("'I can understand why you would feel frustrated.' is:",["Focusing","Empathy and validation","Confronting","Observing"],1,"تعاطف وتصديق."),
+      M("Exploring is used to:",["End the discussion","Confront","Gather more information about what the client is communicating","Give advice"],2,"جمع المزيد من المعلومات."),
+      M("'If you feel comfortable doing so, tell me more about the situation.' is:",["Exploring","Confronting","Accepting","Presenting reality"],0,"استكشاف."),
+      T("Empathy means judging the patient's emotional state.",0,"خطأ؛ دون حكم."),
+      T("Exploring means ending the conversation to avoid sensitive topics.",0,"خطأ؛ جمع معلومات أكثر."),
+      T("Offering hope encourages a client to persevere and be resilient.",1,"صح."),
+      T("Offering hope means promising the patient will recover fully.",0,"خطأ؛ يشجع على المثابرة."),
+      T("Humor must be tailored to the client's sense of humor.",1,"صح."),
+      T("Exploring gathers more information about what the client is communicating.",1,"صح."),
+      T("Humor should be used with every patient in the same way.",0,"خطأ؛ تُكيَّف مع حس الدعابة."),
+      T("Empathy involves acknowledging and validating the patient's emotional state without judgment.",1,"صح.")
+    ]
+  },
+  {
+    name:"المحاضرة 5: Nurse-Client Relationship",
+    nameEn:"المحاضرة الخامسة - Lecture 5: Nurse-Client Relationship",
+    questions:[
+      M("The nurse-client relationship is best described as:",["A temporary social contact","An intimate relationship","The foundation upon which nursing care is established","A purely administrative link"],2,"هي الأساس الذي تُبنى عليه الرعاية التمريضية."),
+      M("In the nurse-client relationship both participants must recognize each other as:",["Colleagues only","Superior and inferior","Strangers","Unique and important human beings"],3,"كل طرف يعترف بالآخر كإنسان فريد ومهم."),
+      M("In the nurse-client relationship, which type of learning occurs?",["Mutual learning","No learning","Learning by the client only","One-way learning from nurse only"],0,"يحدث تعلم متبادل."),
+      M("A 'relationship' is defined as:",["A medical procedure","A state of being related or of affinity between two individuals","A formal contract","A hospital rule"],1,"حالة ارتباط أو ألفة بين شخصين."),
+      M("The therapeutic relationship is a relationship in which the nurse and client work together to:",["Avoid goals","Exchange friendship","Help the client regain inner resources to meet life challenges and grow in health","Share leisure activities"],2,"مساعدة العميل لاستعادة موارده الداخلية."),
+      M("Which type of relationship has no predetermined goal or focus and is the most common?",["Professional relationship","Intimate relationship","Therapeutic relationship","Social relationship"],3,"العلاقة الاجتماعية."),
+      M("Friends, work colleagues and neighbors are examples of:",["Therapeutic relationships","Social relationships","Intimate relationships","Professional contracts"],1,"علاقات اجتماعية."),
+      M("An intimate relationship involves two individuals who are:",["Committed to one another, caring for, respecting and loving each other","Working toward a nursing goal","Professional partners","Strangers"],0,"التزام ومحبة واحترام متبادل."),
+      M("Which relationship is professional and goal-oriented?",["Platonic friendship","Social relationship","Intimate relationship","Therapeutic relationship"],3,"العلاقة العلاجية."),
+      M("A nurse regularly chats with a patient about football with no aim other than enjoyment. This interaction resembles a:",["Therapeutic relationship","Social relationship","Termination phase","Working phase"],1,"علاقة اجتماعية بلا هدف محدد."),
+      T("Mutual learning does not occur in the nurse-client relationship.",0,"خطأ؛ يحدث تعلم متبادل."),
+      T("The nurse-client relationship is the foundation upon which nursing care is established.",1,"صح."),
+      T("A social relationship has a predetermined goal.",0,"خطأ؛ ليس لها هدف محدد مسبقاً."),
+      T("The therapeutic relationship is a professional, goal-oriented relationship.",1,"صح."),
+      T("The social relationship is the most common type of relationship.",1,"صح."),
+      T("An intimate relationship is a professional relationship between nurse and patient.",0,"خطأ؛ هي بين طرفين ملتزمين ببعضهما."),
+      M("The therapeutic relationship is established purposefully to help the client gain:",["Entertainment","Independence from care always","Coping and adaptation skills in living life","Money"],2,"مهارات التكيف والتأقلم."),
+      M("A therapeutic relationship is established through:",["A series of interactions over a period of time","A single meeting","A written contract only","Social events"],0,"سلسلة تفاعلات عبر فترة زمنية."),
+      M("In the therapeutic relationship the nurse focuses on needs and problems using:",["Personal opinions","Scientific knowledge and special nursing skills","Friendship only","Intuition only"],1,"المعرفة العلمية والمهارات التمريضية."),
+      M("Mutual collaboration in the therapeutic relationship means:",["Equal emphasis on mutuality and collaboration between nurse and client","The client decides everything","The nurse decides everything","No collaboration"],0,"تأكيد متساوٍ على التشارك."),
+      M("Which is NOT one of the essential conditions (N-P-R) listed?",["Rapport","Trust","Respect","Sympathy"],3,"الشفقة ليست من الشروط (الشروط: الألفة والثقة والتعاطف الفهمي والاحترام)."),
+      M("Developing a harmonious interpersonal relationship and mutual connection is:",["Respect","Trust","Rapport","Empathy"],2,"الألفة (Rapport)."),
+      M("Building confidence and reliability between nurse and client is:",["Trust","Termination","Rapport","Empathy"],0,"الثقة."),
+      M("Understanding and sharing the client's feelings is:",["Trust","Respect","Rapport","Empathy"],3,"التعاطف الفهمي."),
+      M("Treating the client with dignity, acceptance and unconditional positive regard is:",["Trust","Respect","Empathy","Rapport"],1,"الاحترام."),
+      M("A nurse keeps promises and maintains confidentiality so the patient feels confident. This builds:",["Termination","Empathy only","Trust","Orientation"],2,"الثقة."),
+      T("Empathy is understanding and sharing the client's feelings.",1,"صح."),
+      T("Rapport means building reliability and confidence between nurse and client.",0,"خطأ؛ هذا تعريف الثقة."),
+      T("A therapeutic relationship is usually established in one brief meeting.",0,"خطأ؛ تتكون عبر سلسلة تفاعلات."),
+      T("The therapeutic relationship is goal-directed and focuses the energies of nurse and client.",1,"صح."),
+      T("The nurse alone determines the goals in the therapeutic relationship without client collaboration.",0,"خطأ؛ هناك تعاون متبادل."),
+      T("Respect includes acceptance and unconditional positive regard.",1,"صح."),
+      M("According to Travelbee, how many goals does the therapeutic nurse-client relationship have?",["Twelve","Nine","Three","Five"],1,"تسعة أهداف."),
+      M("One goal is that the nurse helps the client to:",["Remain dependent","Ignore the illness","Avoid communicating","Cope with present problems"],3,"التعامل مع المشاكل الحالية."),
+      M("Another goal is that the nurse helps the client to:",["Understand his problem","Hide the problem","Forget the problem","Blame others"],0,"فهم مشكلته."),
+      M("The nurse helps the client to understand his:",["Insurance","Diet only","Active participation in an experience","Passive role only"],2,"فهم مشاركته الفعالة."),
+      M("The nurse helps the client to find out:",["A new diagnosis","Another nurse","A medication","A new alternative for his or her problem"],3,"بدائل جديدة."),
+      M("The nurse helps the client to try out:",["Denial","New patterns of behavior","Isolation","Old habits only"],1,"أنماط سلوك جديدة."),
+      M("Helping the client to communicate and socialize are:",["Two of the nine goals","Orientation tasks only","Termination tasks only","Not goals"],0,"هدفان من الأهداف التسعة."),
+      M("Which is a goal of the relationship?",["Making the client dependent","Replacing the physician","Helping the client find a meaning in his illness","Avoiding emotional topics"],2,"إيجاد معنى للمرض."),
+      T("The nurse helps the client to find a meaning in his illness.",1,"صح."),
+      T("The relationship has three goals according to Travelbee.",0,"خطأ؛ تسعة."),
+      T("The nurse helps the client try out new patterns of behavior.",1,"صح."),
+      T("One goal is to keep the client away from socializing.",0,"خطأ؛ من الأهداف مساعدته على التواصل الاجتماعي."),
+      M("The nurse-client relationship is described in how many phases?",["Two","Three","Six","Four"],3,"أربع مراحل."),
+      M("Which sequence is correct?",["Orientation, preorientation, working, termination","Preorientation, orientation, working, termination","Termination, working, orientation, preorientation","Working, orientation, termination, preorientation"],1,"الترتيب الصحيح."),
+      M("The preorientation phase occurs:",["During the working phase","During the termination","Before the actual interaction with the client","After discharge"],2,"قبل التفاعل الفعلي."),
+      M("The preorientation phase begins when:",["The nurse is assigned a client to develop a therapeutic relationship","Goals are achieved","The nurse meets the client","The client is discharged"],0,"عندما يُكلَّف بالعميل."),
+      M("A task in the preorientation phase is to:",["Form contracts","Explore own feelings and fears","Terminate the relationship","Evaluate goal achievement"],1,"استكشاف مشاعره ومخاوفه."),
+      M("Before meeting the client the nurse should also:",["Analyze own professional strengths and limitations","Start confrontation","Evaluate termination feelings","Discharge the client"],0,"تحليل نقاط القوة والضعف."),
+      M("Planning for the first meeting includes:",["No objectives","Short time only","Identifying a private, comfortable setting and enough time","Choosing a noisy location"],2,"مكان خاص ووقت كافٍ."),
+      M("Data gathering before meeting the client includes:",["Skipping the chart","Asking relatives only","Waiting for client to tell everything","Reviewing medical and nursing history and talking to other caregivers"],3,"مراجعة التاريخ والتحدث مع مقدمي الرعاية."),
+      M("A student nurse feels afraid before her first psychiatric client. The best preorientation action is to:",["Avoid reading the chart","Take help from the clinical supervisor or co-worker","Ignore her fears","Cancel the interaction"],1,"الاستعانة بالمشرف."),
+      T("The relationship consists of three phases.",0,"خطأ؛ أربع."),
+      T("Preorientation begins when the nurse first meets the client face to face.",0,"خطأ؛ تبدأ عند تكليفها بالعميل وقبل اللقاء."),
+      T("The preorientation phase occurs before the actual interaction with the client.",1,"صح."),
+      T("Choosing a private setting is part of planning the first meeting.",1,"صح."),
+      T("Reviewing the client's history is done during the termination phase.",0,"خطأ؛ في مرحلة ما قبل التوجيه."),
+      T("The nurse explores her own feelings and fears in the preorientation phase.",1,"صح."),
+      M("The orientation phase begins when the nurse:",["Goes to the client, introduces herself and gets an introduction about him","Terminates the relationship","Evaluates the goals","Reviews the chart"],0,"عند مقابلة العميل والتعريف بنفسها."),
+      M("The orientation phase ends when:",["Termination is near","Contracts end","Client and nurse accept each other as unique human beings","The client is discharged"],2,"عند قبول كل طرف الآخر كإنسان فريد."),
+      M("During orientation the relationship is often:",["Intimate","Over","Deep and stable","Superficial, uncertain and tentative"],3,"سطحية ومترددة."),
+      M("An orientation task is to establish:",["Termination","Contact, rapport, trust and acceptance","Confrontation","Insight"],1,"الاتصال والألفة والثقة."),
+      M("The nurse sets the tone by adopting:",["A strict manner","A distant manner","A warm, empathetic, caring manner","A casual manner"],2,"دافئ ومتعاطف."),
+      M("Which task belongs to orientation?",["Prepare for discharge","Separate from the client","Relinquish responsibility","Form contracts that specify who will do what"],3,"تكوين العقود."),
+      M("In orientation the nurse should let the client know:",["When to expect the relationship to be terminated","Other patients' details","The nurse's personal problems","Nothing about the end"],0,"موعد انتهاء العلاقة."),
+      M("During orientation the nurse should:",["Avoid talking","Avoid observing","Closely observe the client and expect to be closely observed","Confront"],2,"مراقبة العميل وتوقع مراقبته."),
+      M("A nurse introduces herself, explains her role, and agrees with the patient on meeting times. This is:",["Orientation phase","Termination phase","Working phase","Preorientation"],0,"مرحلة التوجيه."),
+      T("The orientation phase ends when the client is discharged.",0,"خطأ؛ تنتهي عند قبول كل طرف للآخر."),
+      T("The nurse and client are strangers who become acquaintances during orientation.",1,"صح."),
+      T("The initial relationship in orientation is typically deep and stable.",0,"خطأ؛ سطحية ومترددة."),
+      T("Contracts that specify who will do what are formed in the orientation phase.",1,"صح."),
+      T("The nurse lets the client know when the relationship will end.",1,"صح."),
+      T("Establishing rapport and trust is a task of the termination phase.",0,"خطأ؛ التوجيه."),
+      M("The working phase is also called:",["The introductory phase","The resolution phase","The preinteraction phase","The phase of emerging identities"],3,"مرحلة ظهور الهويات."),
+      M("The working phase starts when:",["The client is discharged","Nurse and client overcome the barrier of the orientation phase","The nurse reviews the history","Goals are completed"],1,"بعد تجاوز حاجز التوجيه."),
+      M("During the working phase nurse and client:",["Plan the first meeting","Say goodbye","Meet for the first time","Actively work on meeting goals established in orientation"],3,"العمل على تحقيق الأهداف."),
+      M("A task in the working phase is to:",["Use appropriate self-disclosure and confrontation","Review chart before meeting","Introduce self","Relinquish responsibility"],0,"الكشف المناسب عن الذات والمواجهة."),
+      M("The nurse in the working phase helps the client to:",["Avoid insight","Remain dependent","Find alternative solutions and develop insight and constructive coping","Avoid coping"],2,"بدائل وبصيرة وتأقلم."),
+      M("The nurse should prepare the client for termination by:",["Ignoring it","Reminding him during interviews","Surprising him at the end","Avoiding the subject"],1,"التذكير أثناء المقابلات."),
+      M("The nurse provides opportunities for:",["Independent functioning","Isolation","Dependence","Silence only"],0,"الأداء المستقل."),
+      M("Collecting data from primary and secondary sources is a task of:",["Termination phase","None","Preorientation","Working phase"],3,"مرحلة العمل."),
+      M("A patient now identifies problems, shares feelings and sets goals together with the nurse. This is the:",["Termination phase","Preorientation phase","Working phase","Orientation phase"],2,"مرحلة العمل."),
+      T("In the working phase the nurse avoids reminding the client about termination.",0,"خطأ؛ تُذكّره تدريجياً."),
+      T("The nurse encourages the client to set goals and take action in the working phase.",1,"صح."),
+      T("The nurse evaluates and refines problems and goals during the working phase.",1,"صح."),
+      T("The nurse separates from the client during the working phase.",0,"خطأ؛ في الإنهاء."),
+      T("The working phase is called the phase of emerging identities.",1,"صح."),
+      T("Using self-disclosure and confrontation is a task of the preorientation phase.",0,"خطأ؛ مرحلة العمل."),
+      M("The termination phase is also called:",["The emerging identities phase","The resolution or end phase","The preinteraction phase","The orientation phase"],1,"مرحلة الحل أو النهاية."),
+      M("The goal of termination is to:",["Start the relationship","Form contracts","Bring a therapeutic end to the relationship","Gather data"],2,"إنهاء علاجي."),
+      M("During termination the nurse should:",["Hide the end","Begin new goals","Avoid discussing","Remind the client that termination is near and establish the reality of separation"],3,"التذكير بقرب الإنهاء."),
+      M("Another task is to:",["Form a contract","Evaluate goal achievement and review progress","Introduce self","Begin assessments"],1,"تقييم تحقيق الأهداف."),
+      M("The nurse separates from the client by:",["Relinquishing responsibility for his or her care","Ignoring the client","Refusing to say goodbye","Increasing responsibility"],0,"التخلي عن مسؤولية الرعاية."),
+      M("The nurse should achieve:",["No transition","Abrupt end","Client isolation","A smooth transition to other caregivers as needed"],3,"انتقال سلس."),
+      M("Which feelings are mutually explored at termination?",["Rejection, loss, sadness and anger","Boredom","Pride only","Joy only"],0,"الرفض والفقد والحزن والغضب."),
+      M("Termination also includes:",["Starting therapy","Ignoring future needs","Formulating plans for meeting future therapy needs","Contracts"],2,"التخطيط للاحتياجات المستقبلية."),
+      M("A patient becomes sad and angry as the nurse announces her final week of care. The nurse should:",["Change the plan","Mutually explore these feelings of loss","Ignore the reaction","Cancel termination"],1,"استكشاف مشاعر الفقد."),
+      T("Feelings of rejection and loss should be ignored during termination.",0,"خطأ؛ تُستكشف."),
+      T("Termination is also called the resolution or end phase.",1,"صح."),
+      T("The nurse ensures a smooth transition to other caregivers.",1,"صح."),
+      T("Contracts are formed during the termination phase.",0,"خطأ؛ في التوجيه."),
+      T("The nurse increases her responsibility for the client's care during termination.",0,"خطأ؛ تتخلى عن المسؤولية."),
+      T("The nurse evaluates goal achievement during termination.",1,"صح.")
+    ]
+  }
+];
+
+const QUESTION_BANK=ORIGINAL_BANK.map(function(sec){
+  return{
+    name:sec.name,nameEn:sec.nameEn,originalName:sec.name,
+    questions:sec.questions.map(function(q,idx){return Object.assign({},q,{num:idx+1})})
+  };
+});
+
+const LS_KEY='communication_nursing_qbank_v1';
+const TRANS_CACHE_KEY='communication_nursing_trans_cache_v1';
+let transCache={};
+let state={mode:'practice',order:'device',showTranslation:true,timerSeconds:0,quizQuestions:[],currentIndex:0,correctCount:0,wrongCount:0,answered:false,selectedOptionIdx:null,sessionMistakes:[],timerInterval:null,timeLeft:0,questionStates:[]};
+let maleEnglishVoice=null,currentExplainLang='ar',currentExplainName='';
+let pdfTargetSections=[];
+let pdfGenerating=false;
+let pdfCancelRequested=false;
+const QUESTIONS_PER_PAGE=7;
+
+function safeGetLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSetLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function safeRemoveLS(k){try{localStorage.removeItem(k)}catch(e){}}
+try{transCache=JSON.parse(safeGetLS(TRANS_CACHE_KEY)||'{}')||{};}catch(e){transCache={};}
+
+function saveTransCache(){
+  try{
+    const keys=Object.keys(transCache);
+    if(keys.length>2500)keys.slice(0,500).forEach(k=>delete transCache[k]);
+    safeSetLS(TRANS_CACHE_KEY,JSON.stringify(transCache));
+  }catch(e){}
+}
+
+async function translateEnToAr(text){
+  if(!text)return '';
+  const clean=text.replace(/_{3,}/g,'...').trim();
+  if(transCache[clean])return transCache[clean];
+  try{
+    const res=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q='+encodeURIComponent(clean));
+    if(res.ok){
+      const data=await res.json();
+      if(data&&Array.isArray(data[0])){
+        const out=data[0].map(x=>(x&&x[0])?x[0]:'').join('').trim();
+        if(out){transCache[clean]=out;return out;}
+      }
+    }
+  }catch(e){}
+  try{
+    const res2=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(clean)+'&langpair=en|ar');
+    if(res2.ok){
+      const d2=await res2.json();
+      const out2=d2&&d2.responseData&&d2.responseData.translatedText;
+      if(out2&&out2.trim()){transCache[clean]=out2.trim();return out2.trim();}
+    }
+  }catch(e){}
+  return '';
+}
+
+const AR_LETTERS=['أ) ','ب) ','ج) ','د) '];
+async function ensureQuestionTranslated(q){
+  if(!q||q._transDone)return;
+  let changed=false;
+  const tasks=[];
+  if(!q.ar){tasks.push(translateEnToAr(q.en).then(ar=>{if(ar){q.ar=ar;changed=true;}}));}
+  q.options.forEach((opt,i)=>{
+    if(!opt.ar){
+      const m=opt.en.match(/^([A-D]\)\s*)(.*)$/i);
+      const body=m?m[2]:opt.en, prefix=m?(AR_LETTERS[i]||''):'';
+      tasks.push(translateEnToAr(body).then(ar=>{if(ar){opt.ar=prefix+ar;changed=true;}}));
+    }
+  });
+  if(tasks.length>0){await Promise.all(tasks);if(changed)saveTransCache();}
+  q._transDone=!!(q.ar&&q.options.every(o=>!!o.ar));
+}
+
+function prefetchNextQuestions(fromIdx){
+  if(!state.showTranslation)return;
+  [fromIdx+1,fromIdx+2].forEach(i=>{if(i<state.quizQuestions.length)ensureQuestionTranslated(state.quizQuestions[i]);});
+}
+
+function setTheme(t){document.body.classList.toggle('light',t==='light');document.querySelectorAll('.theme-toggle button').forEach(b=>{b.classList.toggle('active',b.dataset.theme===t)});safeSetLS('informatics_theme',t)}
+function loadProgress(){try{const r=safeGetLS(LS_KEY);if(!r)return{attempted:{},mistakes:{}};return JSON.parse(r)}catch(e){return{attempted:{},mistakes:{}}}}
+function saveProgress(p){safeSetLS(LS_KEY,JSON.stringify(p))}
+function qid(s,n){return s+'___'+n}
+
+function isTFQuestion(q){
+  if(q.options&&q.options.length===2){
+    const o0=(q.options[0].en||'').trim().toLowerCase(),o1=(q.options[1].en||'').trim().toLowerCase();
+    return(o0==='true'||o0.startsWith('true'))&&(o1==='false'||o1.startsWith('false'));
+  }
+  return false;
+}
+
+function showExplanation(name){
+  currentExplainName=name;
+  const box=document.getElementById('section-explanation'),title=document.getElementById('explain-title'),textDiv=document.getElementById('explain-text');
+  const data={
+    "المحاضرة 1: Communication Basics & Principles":{
+      text_ar:"تشمل المحاضرة الأولى (84 سؤالاً):\n• التعريف والأهمية: التواصل هو تبادل المعلومات والأفكار والمشاعر والمعنى؛ ويشمل الاستماع وتفسير الإشارات والتحقق من الفهم والتوثيق، ويبني الثقة ويقلل القلق والأخطاء الطبية.\n• العناصر والأنواع: المرسل، الترميز (Encoding)، الرسالة، القناة، المستقبل، فك الترميز (Decoding)، التغذية الراجعة، والتشويش (Noise)؛ وأنواعه (شفهي، مكتوب، غير لفظي، إلكتروني عبر الأنظمة المعتمدة فقط).\n• مبادئ التواصل الفعال (7 Cs): Clear (واضح)، Concise (موجز)، Concrete (محدد)، Correct (صحيح)، Complete (كامل)، Coherent (متماسك)، Courteous (مهذب)، مع تجنب الطمأنة غير المدعومة واللغة الحكمية.\n• العوامل المؤثرة: النفسية (القلق، الخوف)، الفسيولوجية (الألم، السمع/البصر)، البيئية (الضوضاء، الخصوصية)، الثقافية (اللغة، تواصل العين)، والمهنية/التنظيمية (عبء العمل، المصطلحات).\n• المهارات الأساسية: الاستماع النشط، الأسئلة المفتوحة والمغلقة، التوضيح، الانعكاس، التلخيص، التعاطف، والصمت.",
+      text_en:"Covers Lecture 1 (84 Questions):\n• Definition & Importance: exchanging information, ideas, thoughts, feelings, and meaning; includes listening, interpreting cues, checking understanding, and documenting; builds trust and prevents errors.\n• Elements & Types: sender, encoding, message, channel, receiver, decoding, feedback, noise; oral, written, nonverbal, and electronic (authorized systems only).\n• 7 Cs of Communication: Clear, Concise, Concrete, Correct, Complete, Coherent, Courteous; avoid unsupported reassurance and judgmental language.\n• Factors Affecting Communication: psychological, physiological, environmental, cultural, and professional/organizational.\n• Basic Skills: active listening, open/closed-ended questions, clarification, reflection, summarizing, empathy, and silence."
+    },
+    "المحاضرة 2: Verbal & Nonverbal Communication":{
+      text_ar:"تشمل المحاضرة الثانية (77 سؤالاً):\n• التواصل اللفظي والشفهي: تبادل المعلومات بالكلمات؛ يتيح الشفهي تغذية راجعة فورية لكنه لا يوفر سجلاً دائماً وقد يُنسى أو يُساء فهمه؛ ويُستخدم فيه التعريف بالنفس، جمل قصيرة مألوفة، ومترجم عند الحاجة.\n• التواصل المكتوب والتوثيق: تقارير الحوادث وتعليمات الخروج؛ ويجب أن يكون دقيقاً، واضحاً (اختصارات معتمدة فقط)، كاملاً، في الوقت المناسب، موجزاً، وموضوعياً (فصل الحقائق الملاحظة عن الآراء).\n• التواصل غير اللفظي: تعبيرات الوجه، تواصل العين، الوضعية، اللمس (بموافقة وحساسية ثقافية)، نبرة الصوت، والصمت؛ وتختلف تفسيراته حسب الثقافة، العمر، الألم/التعب، الإعاقات، الموقف، والشخصية.\n• الإرشادات السريرية: التحية والتعريف، طريقة التعليم العكسي (Teach-back) للتحقق من الفهم، تقييم الألم منهجياً، والتحقق من معنى الإشارات غير اللفظية.",
+      text_en:"Covers Lecture 2 (77 Questions):\n• Verbal & Oral: word-based exchange; oral gives immediate feedback but no permanent record; introduce self, confirm ID, use short familiar words and interpreters when needed.\n• Written & Documentation: accurate, clear (approved abbreviations only), complete, timely, concise, and objective (observable facts vs. opinions) through approved systems.\n• Nonverbal Communication: facial expressions, eye contact, posture, culturally sensitive touch with consent, tone, and silence.\n• Factors & Guidelines: culture, age/development, pain/fatigue, sensory impairments, setting/topic, and personality; verify cues rather than assuming, assess pain systematically, and use teach-back."
+    },
+    "المحاضرة 4: Therapeutic Communication Techniques":{
+      text_ar:"تشمل المحاضرة الرابعة (108 أسئلة):\n• مفهوم التواصل العلاجي: تواصل هادف يتمحور حول المريض لبناء الألفة ودعم الرفاهية وحل المشكلات مع الحفاظ على المسافة المهنية والموضوعية.\n• التقنيات الأساسية: الصمت المتعمد (يترك للمريض كسره)، القبول (لا يعني الموافقة بالضرورة)، إعطاء التقدير (ملاحظة السلوك دون مجاملة متعالية)، تقديم الذات، الافتتاحيات العامة والتوجيهات العامة، والإنصات النشط.\n• تقنيات الاستيضاح والواقع: طلب التوضيح، وضع الحدث في التسلسل الزمني، إبداء الملاحظات، عرض الواقع (تصحيح الأفكار المشوهة)، تشجيع وصف الإدراك (للهلاوس دون حكم)، وتشجيع المقارنات مع التجارب السابقة.\n• التلخيص والانعكاس وإعادة الصياغة، والتركيز، والمواجهة (بعد بناء الثقة فقط)، والتعبير عن الشك (أكثر لطفاً من المواجهة)، وتقديم الأمل، والفكاهة (تُكيّف حسب العميل)، والتعاطف، والاستكشاف.",
+      text_en:"Covers Lecture 4 (108 Questions):\n• Introduction: patient-centered, purposeful interaction maintaining professional distance and objectivity.\n• Techniques: deliberate silence (patient breaks it), accepting (not necessarily agreement), giving recognition (without condescending compliments), offering self, broad openings, general leads, and active listening.\n• Clarification & Reality: seeking clarification, placing events in sequence, making observations, presenting reality, encouraging perception descriptions, and encouraging comparisons.\n• Summarizing, reflecting (guiding client to solutions), paraphrasing, focusing, confronting (only after trust), voicing doubt (gentler), offering hope, tailored humor, empathy/validation, and exploring."
+    },
+    "المحاضرة 5: Nurse-Client Relationship":{
+      text_ar:"تشمل المحاضرة الخامسة (104 أسئلة):\n• أنواع العلاقات: الاجتماعية (الأكثر شيوعاً، بلا هدف مسبق)، الحميمة (التزام ومحبة)، والعلاجية (مهنية موجهة نحو الهدف، يحدث فيها تعلم متبادل، وهي أساس الرعاية التمريضية).\n• الشروط الأساسية: الألفة (Rapport)، الثقة (Trust)، التعاطف الفهمي (Empathy)، والاحترام (Respect) — والشفقة (Sympathy) ليست منها.\n• أهداف العلاقة حسب Travelbee (9 أهداف): التعامل مع المشاكل الحالية، فهم المشكلة، المشاركة الفعالة، إيجاد بدائل، تجربة سلوك جديد، التواصل الاجتماعي، وإيجاد معنى للمرض.\n• المراحل الأربع بالترتيب:\n  1) ما قبل التوجيه (Preorientation): قبل اللقاء؛ مراجعة الملف واستكشاف المشاعر ونقاط القوة.\n  2) التوجيه (Orientation): اللقاء الأول، بناء الثقة والألفة، توقيع العقود وتحديد موعد الانتهاء.\n  3) العمل (Working / ظهور الهويات): العمل على الأهداف، الكشف المناسب عن الذات، المواجهة، والتذكير بالإنهاء.\n  4) الإنهاء (Termination / الحل): تقييم الأهداف، استكشاف مشاعر الفقد، التخلي عن المسؤولية، والانتقال السلس.",
+      text_en:"Covers Lecture 5 (104 Questions):\n• Types of Relationships: Social (most common, no predetermined goal), Intimate (committed/loving), and Therapeutic (professional, goal-oriented, mutual learning; foundation of nursing care).\n• Essential Conditions: Rapport, Trust, Empathy, and Respect (NOT sympathy).\n• Travelbee's 9 Goals: coping, understanding problems & active participation, finding alternatives, trying new behaviors, communicating/socializing, and finding meaning in illness.\n• Four Phases in Order:\n  1) Preorientation: before meeting; chart review, exploring feelings/fears, planning.\n  2) Orientation: meeting client, building rapport/trust, forming contracts, stating end time.\n  3) Working (emerging identities): working on goals, self-disclosure, confrontation, preparing for termination.\n  4) Termination (resolution): evaluating goals, exploring loss/anger, relinquishing responsibility, smooth transition."
+    }
+  };
+  const d=data[name];title.textContent=name;
+  if(!d){textDiv.textContent=currentExplainLang==='ar'?'لا يوجد شرح':'No explanation.';box.classList.add('show');updateExplainTextClass();return;}
+  textDiv.innerHTML=(currentExplainLang==='ar'?d.text_ar:d.text_en).replace(/\n/g,'<br>');updateExplainTextClass();box.classList.add('show');
+}
+function updateExplainTextClass(){const t=document.getElementById('explain-text');t.classList.remove('ar','en');t.classList.add(currentExplainLang);}
+function closeExplanation(){document.getElementById('section-explanation').classList.remove('show');}
+function setExplainLang(l){currentExplainLang=l;document.querySelectorAll('.explain-controls .lang-btn').forEach(b=>{b.classList.toggle('active',b.dataset.lang===l)});if(currentExplainName)showExplanation(currentExplainName);}
+
+function updateHomeStats(){
+  const p=loadProgress(),keys=Object.keys(p.attempted||{});let c=0,w=0;
+  keys.forEach(k=>{if(p.attempted[k]==='correct')c++;else w++});
+  const total=keys.length,pct=total?Math.round((c/total)*100):0;
+  document.getElementById('statAttempted').textContent=total;
+  document.getElementById('statCorrect').textContent=c;
+  document.getElementById('statWrong').textContent=w;
+  document.getElementById('progressPercent').innerHTML=pct+'<small>%</small>';
+  document.getElementById('progressCircle').style.strokeDashoffset=176-(pct/100)*176;
+  updateWeakSectionSuggestion(p);
+}
+
+function updateWeakSectionSuggestion(p){
+  const att=p.attempted||{};let bestIdx=-1,bestRate=0,bestName='';
+  QUESTION_BANK.forEach((sec,idx)=>{
+    let a=0,w=0;sec.questions.forEach(q=>{const k=qid(sec.name,q.num);if(att[k]!==undefined){a++;if(att[k]==='wrong')w++}});
+    if(a>=2){const rate=w/a;if(rate>bestRate){bestRate=rate;bestIdx=idx;bestName=sec.name}}
+  });
+  const link=document.getElementById('weakLink');
+  if(bestIdx>=0&&bestRate>0){
+    link.style.display='flex';document.getElementById('weakSectionName').textContent=bestName;
+    document.getElementById('weakSectionRate').textContent=Math.round(bestRate*100)+'%';link.dataset.sectionIdx=bestIdx;
+  }else link.style.display='none';
+}
+
+function buildSectionList(){
+  const wrap=document.getElementById('section-list');if(!wrap)return;wrap.innerHTML='';
+  QUESTION_BANK.forEach((sec,idx)=>{
+    const div=document.createElement('div');div.className='section-item active';div.dataset.idx=idx;
+    const nameSpan=document.createElement('span');nameSpan.className='sec-title';nameSpan.textContent=sec.nameEn;
+    const pdfBtn=document.createElement('button');pdfBtn.className='pdf-btn';pdfBtn.type='button';pdfBtn.innerHTML='<i class="fas fa-file-pdf"></i> PDF';pdfBtn.title="تحميل هذه المحاضرة PDF";
+    pdfBtn.onclick=(e)=>{e.stopPropagation();openPdfModal([idx]);};
+    const infoBtn=document.createElement('button');infoBtn.className='info-btn';infoBtn.type='button';infoBtn.innerHTML='<i class="fas fa-info-circle"></i>';infoBtn.title="شرح المحاضرة";
+    infoBtn.onclick=(e)=>{e.stopPropagation();showExplanation(sec.originalName)};
+    const cntSpan=document.createElement('span');cntSpan.className='cnt';cntSpan.textContent=sec.questions.length;
+    div.appendChild(nameSpan);div.appendChild(pdfBtn);div.appendChild(infoBtn);div.appendChild(cntSpan);
+    div.onclick=()=>{div.classList.toggle('active');updateToggleAllButton();};
+    wrap.appendChild(div);
+  });
+  updateToggleAllButton();
+}
+
+function toggleAllSections(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const allActive=Array.from(items).every(el=>el.classList.contains('active'));
+  items.forEach(el=>el.classList.toggle('active',!allActive));updateToggleAllButton();
+}
+function updateToggleAllButton(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const activeCount=document.querySelectorAll('#section-list .section-item.active').length;
+  const btn=document.getElementById('selectAllBtn');
+  if(btn)btn.textContent=(activeCount===items.length&&items.length>0)?'إلغاء الكل':'تحديد الكل';
+}
+
+function toggleOptions(t){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  const target=document.getElementById(t);if(target)target.classList.add('show');
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const activeIcon=document.querySelector(`.action-icon[data-target="${t}"]`);if(activeIcon)activeIcon.classList.add('active');
+}
+function closeAllOptions(){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const def=document.querySelector('.action-icon[data-target="modeOptions"]');if(def)def.classList.add('active');
+}
+function selectMode(m){state.mode=m;document.querySelectorAll('#modeOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.mode===m)});closeAllOptions();}
+function selectOrder(o){state.order=o;document.querySelectorAll('#orderOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.order===o)});closeAllOptions();}
+function selectTranslate(t){state.showTranslation=(t==='yes');document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.translate===t)});closeAllOptions();}
+function selectTimer(s){state.timerSeconds=s;document.querySelectorAll('#timerOptions .action-btn').forEach(e=>{e.classList.toggle('active',parseInt(e.dataset.timer)===s)});closeAllOptions();}
+function toggleQuizTranslation(){
+  state.showTranslation=!state.showTranslation;
+  document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',(e.dataset.translate==='yes')===state.showTranslation)});
+  renderQuestion();
+}
+
+function enterApp(){
+  try{
+    document.getElementById('main-screen').style.display='block';
+    buildSectionList();updateHomeStats();
+    setTheme(safeGetLS('informatics_theme')||'dark');
+    if(window.speechSynthesis){
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices();maleEnglishVoice=null;};
+    }
+  }catch(err){
+    const wrap=document.getElementById('section-list');
+    if(wrap)wrap.innerHTML='<div style="color:#ef5350;padding:10px;">خطأ: '+err.message+'</div>';
+  }
+}
+function goHome(){stopTimer();document.getElementById('screen-quiz').classList.remove('active');document.getElementById('screen-results').classList.remove('active');document.getElementById('main-screen').style.display='block';updateHomeStats();}
+function quitQuiz(){if(confirm('متأكد تخرج؟')){stopTimer();goHome();}}
+function resetProgress(){if(confirm('متأكد تصفير التقدم؟')){safeRemoveLS(LS_KEY);updateHomeStats();}}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+
+function startQuiz(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(activeEls.length===0){alert('اختار محاضرة واحدة على الأقل!');return;}
+  const idxs=Array.from(activeEls).map(el=>parseInt(el.dataset.idx));
+  let qs=[];
+  idxs.forEach(idx=>{const sec=QUESTION_BANK[idx];sec.questions.forEach(q=>{qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));});});
+  if(qs.length===0){alert('هذه المحاضرة لا تحتوي على أسئلة!');return;}
+  if(state.order==='random')qs=shuffleArray(qs);
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gridContainer=document.getElementById('questions-grid-container');if(gridContainer)gridContainer.classList.remove('show');
+  renderQuestion();
+}
+
+function reviewMistakes(){
+  const p=loadProgress(),mistakeKeys=Object.keys(p.mistakes||{});
+  if(mistakeKeys.length===0){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  let qs=[];
+  QUESTION_BANK.forEach(sec=>{sec.questions.forEach(q=>{if(mistakeKeys.includes(qid(sec.name,q.num)))qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));});});
+  if(qs.length===0){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];state.mode='practice';
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gridContainer=document.getElementById('questions-grid-container');if(gridContainer)gridContainer.classList.remove('show');
+  renderQuestion();
+}
+
+function startWeakSectionQuiz(){
+  const link=document.getElementById('weakLink'),idx=link.dataset.sectionIdx;if(idx===undefined)return;
+  document.querySelectorAll('#section-list .section-item').forEach(el=>{el.classList.toggle('active',el.dataset.idx==idx)});
+  startQuiz();
+}
+
+function toggleQuestionsGrid(){
+  const gridContainer=document.getElementById('questions-grid-container');if(!gridContainer)return;
+  gridContainer.classList.toggle('show');
+  if(gridContainer.classList.contains('show'))renderGridButtons();
+}
+function renderGridButtons(){
+  const gridDiv=document.getElementById('q-grid-buttons');if(!gridDiv)return;gridDiv.innerHTML='';
+  state.quizQuestions.forEach((_,i)=>{
+    const btn=document.createElement('button');btn.className='grid-btn';btn.textContent=i+1;
+    const st=state.questionStates[i];
+    if(i===state.currentIndex)btn.classList.add('current');
+    if(st.answered)btn.classList.add(st.isCorrect?'answered-correct':'answered-wrong');
+    btn.onclick=()=>goToSpecificQuestion(i);
+    gridDiv.appendChild(btn);
+  });
+}
+function goToSpecificQuestion(targetIndex){if(targetIndex>=0&&targetIndex<state.quizQuestions.length){state.currentIndex=targetIndex;renderQuestion();}}
+
+function renderQuestion(){
+  const idx=state.currentIndex,q=state.quizQuestions[idx],st=state.questionStates[idx];
+  state.answered=st.answered;state.selectedOptionIdx=st.selectedOption;
+  const total=state.quizQuestions.length;
+  document.getElementById('quiz-position').innerHTML=`<i class="fas fa-question-circle"></i> ${idx+1} / ${total}`;
+  document.getElementById('quiz-score').innerHTML=`<i class="fas fa-check-circle" style="color:var(--success);"></i> ${state.correctCount} <i class="fas fa-times-circle" style="color:var(--danger);margin-right:4px;"></i> ${state.wrongCount}`;
+  document.getElementById('progress-bar').style.width=(idx/total*100)+'%';
+  const qIsTF=isTFQuestion(q);
+  let tagText=`<i class="fas fa-tag"></i> ${q.sectionName}`;
+  if(qIsTF)tagText+=` <span class="tf-badge">صواب / خطأ</span>`;
+  document.getElementById('q-section-tag').innerHTML=tagText;
+  const transBtn=document.getElementById('btn-toggle-trans');
+  if(transBtn)transBtn.innerHTML=state.showTranslation?'<i class="fas fa-language"></i> ترجمة: مفعّلة':'<i class="fas fa-language"></i> EN فقط';
+  const gridToggleBtn=document.getElementById('btn-toggle-grid'),gridContainer=document.getElementById('questions-grid-container');
+  if(state.mode==='practice'){if(gridToggleBtn)gridToggleBtn.style.display='inline-flex';if(gridContainer&&gridContainer.classList.contains('show'))renderGridButtons();}
+  else{if(gridToggleBtn)gridToggleBtn.style.display='none';if(gridContainer)gridContainer.classList.remove('show');}
+
+  wrapEnglishText(`${q.num}. ${q.en}`,document.getElementById('q-en'));
+  const qAr=document.getElementById('q-ar');
+  if(state.showTranslation){qAr.textContent=q.ar||'جارٍ الترجمة...';qAr.style.display='block';}
+  else{qAr.textContent='';qAr.style.display='none';}
+
+  const opts=document.getElementById('options');opts.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';div.dataset.idx=i;div.dataset.correct=opt.correct?'true':'false';
+    const enDiv=document.createElement('div');enDiv.className='opt-en';wrapEnglishText(opt.en,enDiv);
+    const arDiv=document.createElement('div');arDiv.className='opt-ar';arDiv.textContent=opt.ar||'';arDiv.style.display=state.showTranslation&&opt.ar?'block':'none';
+    const mark=document.createElement('span');mark.className='mark';
+    div.appendChild(enDiv);div.appendChild(arDiv);div.appendChild(mark);
+    div.onclick=()=>onOptionClick(i);
+    opts.appendChild(div);
+  });
+
+  if(state.showTranslation){
+    if(!q._transDone){
+      ensureQuestionTranslated(q).then(()=>{
+        if(state.currentIndex!==idx||!state.showTranslation)return;
+        qAr.textContent=q.ar||'';qAr.style.display=q.ar?'block':'none';
+        const optEls=opts.querySelectorAll('.option');
+        q.options.forEach((opt,i)=>{
+          if(optEls[i]){const arEl=optEls[i].querySelector('.opt-ar');if(arEl){arEl.textContent=opt.ar||'';arEl.style.display=opt.ar?'block':'none';}}
+        });
+      });
+    }
+    prefetchNextQuestions(idx);
+  }
+
+  if(st.answered){
+    const chosenIdxs=st.chosenIdxs;
+    document.querySelectorAll('.option').forEach(el=>{
+      const idxOpt=parseInt(el.dataset.idx);el.classList.add('disabled');
+      if(el.dataset.correct==='true'){el.classList.add('correct');el.querySelector('.mark').textContent='✅';}
+      else if(chosenIdxs.includes(idxOpt)){el.classList.add('wrong');el.querySelector('.mark').textContent='❌';}
+      if(st.selectedOption===idxOpt)el.classList.add('selected');
+    });
+    const fb=document.getElementById('feedback');fb.classList.remove('hidden');fb.className='feedback-box '+(st.isCorrect?'correct':'wrong');
+    let correctLabels=qIsTF?((q.options.find(o=>o.correct)||{}).en==='True'?'True (صواب)':'False (خطأ)'):q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    fb.innerHTML=`<div class="fb-title">${st.isCorrect?'✅ صحيحة!':'❌ غلط'}</div>${!st.isCorrect?`<div><b>الصح:</b> ${correctLabels}</div>`:''}<div class="fb-explain">💡 ${q.explain_ar||''}</div>`;
+  }else{
+    document.getElementById('feedback').classList.add('hidden');document.getElementById('feedback').innerHTML='';
+  }
+
+  const nextBtn=document.getElementById('btn-next'),prevBtn=document.getElementById('btn-prev');
+  prevBtn.disabled=(idx===0);const isLast=idx===total-1;
+  if(state.mode==='test'){
+    nextBtn.disabled=(state.selectedOptionIdx===null);
+    nextBtn.innerHTML=`<i class="fas fa-arrow-left"></i> ${isLast?'إنهاء ✅':'التالي ⬅️'}`;
+    nextBtn.onclick=()=>{
+      if(state.selectedOptionIdx===null)return;
+      if(!state.answered){
+        const q2=state.quizQuestions[state.currentIndex];
+        const isCorrect=isTFQuestion(q2)?((document.querySelector(`.option[data-idx="${state.selectedOptionIdx}"]`)||{}).dataset?.correct==='true'):q2.options[state.selectedOptionIdx].correct;
+        finalizeAnswer(isCorrect,[state.selectedOptionIdx]);
+      }
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }else{
+    nextBtn.disabled=false;
+    nextBtn.innerHTML=isLast?`<i class="fas fa-flag-checkered"></i> إنهاء`:`<i class="fas fa-arrow-left"></i> التالي`;
+    nextBtn.onclick=()=>{
+      if(!state.answered){alert('يجب اختيار إجابة أولاً!');return;}
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }
+  if(!st.answered)startTimer();else stopTimer();
+}
+
+function onOptionClick(i){
+  if(state.answered)return;state.selectedOptionIdx=i;
+  document.querySelectorAll('.option').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.option[data-idx="${i}"]`).classList.add('selected');
+  if(state.mode==='test'){document.getElementById('btn-next').disabled=false;}else{submitSingleAnswer(i);}
+}
+function submitSingleAnswer(i){
+  const q=state.quizQuestions[state.currentIndex];
+  const isCorrect=isTFQuestion(q)?(document.querySelector(`.option[data-idx="${i}"]`).dataset.correct==='true'):!!q.options[i].correct;
+  finalizeAnswer(isCorrect,[i]);
+}
+function finalizeAnswer(isCorrect,chosenIdxs){
+  stopTimer();state.answered=true;
+  const idx=state.currentIndex,st=state.questionStates[idx],q=state.quizQuestions[idx];
+  st.selectedOption=state.selectedOptionIdx;st.answered=true;st.isCorrect=isCorrect;st.chosenIdxs=chosenIdxs;
+  if(isCorrect)state.correctCount++;else state.wrongCount++;
+  const p=loadProgress(),key=qid(q.sectionName,q.num);
+  p.attempted=p.attempted||{};p.mistakes=p.mistakes||{};p.attempted[key]=isCorrect?'correct':'wrong';
+  if(isCorrect)delete p.mistakes[key];else p.mistakes[key]=true;
+  saveProgress(p);
+  if(!isCorrect)state.sessionMistakes.push({q,chosenIdxs});
+  renderQuestion();
+}
+function previousQuestion(){if(state.currentIndex>0){state.currentIndex--;renderQuestion();}}
+
+function showResults(){
+  stopTimer();document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');document.getElementById('mistakes-list-wrap').classList.add('hidden');
+  const total=state.quizQuestions.length,pct=total?Math.round((state.correctCount/total)*100):0;
+  document.getElementById('result-pct').textContent=pct+'%';document.getElementById('score-circle').style.setProperty('--pct',pct);
+  document.getElementById('res-total').textContent=total;document.getElementById('res-correct').textContent=state.correctCount;document.getElementById('res-wrong').textContent=state.wrongCount;
+  document.getElementById('btn-show-mistakes').classList.toggle('hidden',state.sessionMistakes.length===0);
+}
+
+function showMistakesList(){
+  const wrap=document.getElementById('mistakes-list-wrap'),list=document.getElementById('mistakes-list');list.innerHTML='';
+  state.sessionMistakes.forEach(m=>{
+    const q=m.q;let yourAnswers='',correctAnswers='';
+    if(isTFQuestion(q)){
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>i===0?'True (صواب)':'False (خطأ)').join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=(q.options.find(o=>o.correct)||{}).en==='True'?'True (صواب)':'False (خطأ)';
+    }else{
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>q.options[i].en).join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    }
+    const div=document.createElement('div');div.className='mistake-item';
+    const toggleBtn=document.createElement('button');toggleBtn.className='mistake-toggle';toggleBtn.innerHTML='<i class="fas fa-eye"></i> عرض السؤال';
+    const detailDiv=document.createElement('div');detailDiv.className='mistake-detail';detailDiv.style.display='none';
+    const qHeader=document.createElement('div');qHeader.style.fontWeight='bold';qHeader.style.marginBottom='8px';qHeader.textContent=`${q.num}. ${q.en}`;detailDiv.appendChild(qHeader);
+    if(q.ar){const qArH=document.createElement('div');qArH.style.color='var(--muted)';qArH.style.marginBottom='8px';qArH.style.direction='rtl';qArH.style.textAlign='right';qArH.textContent=q.ar;detailDiv.appendChild(qArH);}
+    const optsDiv=document.createElement('div');
+    q.options.forEach((opt,i)=>{
+      const row=document.createElement('div');row.className='opt-row';
+      const label=document.createElement('span');label.className='opt-label';label.textContent=opt.en+(opt.ar?' — '+opt.ar:'');
+      const status=document.createElement('span');status.className='opt-status';
+      if(opt.correct){status.textContent='✅';status.style.color='var(--success)';}
+      else if(m.chosenIdxs.includes(i)){status.textContent='❌';status.style.color='var(--danger)';}
+      else{status.textContent='—';status.style.color='var(--muted)';}
+      row.appendChild(label);row.appendChild(status);optsDiv.appendChild(row);
+    });
+    detailDiv.appendChild(optsDiv);
+    const explainDiv=document.createElement('div');explainDiv.style.marginTop='8px';explainDiv.style.fontStyle='italic';explainDiv.style.color='var(--muted)';explainDiv.style.direction='rtl';explainDiv.style.textAlign='right';explainDiv.textContent=`💡 ${q.explain_ar||''}`;detailDiv.appendChild(explainDiv);
+    toggleBtn.onclick=()=>{const vis=detailDiv.style.display!=='none';detailDiv.style.display=vis?'none':'block';toggleBtn.innerHTML=vis?'<i class="fas fa-eye"></i> عرض السؤال':'<i class="fas fa-eye-slash"></i> إخفاء السؤال';};
+    div.innerHTML=`<div class="m-q">${q.num}. ${q.en}</div><div class="m-you">إجابتك: ${yourAnswers}</div><div class="m-correct">الصح: ${correctAnswers}</div>`;
+    div.appendChild(toggleBtn);div.appendChild(detailDiv);list.appendChild(div);
+  });
+  wrap.classList.remove('hidden');wrap.scrollIntoView({behavior:'smooth'});
+}
+
+function stopTimer(){if(state.timerInterval){clearInterval(state.timerInterval);state.timerInterval=null;}const b=document.getElementById('timer-badge');b.classList.add('hidden');b.classList.remove('warn','danger');}
+function startTimer(){stopTimer();if(!state.timerSeconds||state.timerSeconds<=0)return;const badge=document.getElementById('timer-badge');state.timeLeft=state.timerSeconds;badge.classList.remove('hidden','warn','danger');badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;state.timerInterval=setInterval(()=>{state.timeLeft--;if(state.timeLeft<=0){badge.innerHTML=`<i class="fas fa-hourglass-end"></i> 0`;stopTimer();onTimeUp();return;}badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;badge.classList.toggle('warn',state.timeLeft<=3&&state.timeLeft>1);badge.classList.toggle('danger',state.timeLeft<=1);},1000);}
+function onTimeUp(){if(state.answered)return;finalizeAnswer(false,state.selectedOptionIdx!==null?[state.selectedOptionIdx]:[]);}
+
+function getMaleEnglishVoice(){if(maleEnglishVoice)return maleEnglishVoice;const voices=window.speechSynthesis.getVoices();let v=voices.find(v=>v.lang==='en-US'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang==='en-GB'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en'));maleEnglishVoice=v;return v;}
+function speakWord(word){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.7;u.pitch=1;u.volume=1;const v=getMaleEnglishVoice();if(v)u.voice=v;window.speechSynthesis.speak(u);}
+
+function wrapEnglishText(text,container){
+  if(!container)return;container.innerHTML='';if(!text)return;
+  const tempDiv=document.createElement('div');tempDiv.innerHTML=text;
+  function processNodes(node,target){
+    node.childNodes.forEach(child=>{
+      if(child.nodeType===Node.TEXT_NODE){
+        const words=child.textContent.split(' ');
+        words.forEach((word,idx)=>{
+          if(word.trim()===''){target.appendChild(document.createTextNode(' '));return;}
+          const span=document.createElement('span');span.className='word-en';span.textContent=word;
+          let pressTimer=null;
+          const startPress=()=>{pressTimer=setTimeout(()=>{speakWord(word.replace(/[^a-zA-Z]/g,''));span.classList.add('speaking');setTimeout(()=>span.classList.remove('speaking'),600);const hint=document.getElementById('speech-hint');hint.textContent=`🔊 ${word}`;hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),900);},800);};
+          const endPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}};
+          span.addEventListener('pointerdown',startPress);span.addEventListener('pointerup',endPress);span.addEventListener('pointerleave',endPress);
+          span.addEventListener('touchstart',startPress,{passive:true});span.addEventListener('touchend',endPress,{passive:true});
+          target.appendChild(span);
+          if(idx<words.length-1)target.appendChild(document.createTextNode(' '));
+        });
+      }else if(child.nodeType===Node.ELEMENT_NODE){
+        const clone=child.cloneNode(false);target.appendChild(clone);processNodes(child,clone);
+      }
+    });
+  }
+  processNodes(tempDiv,container);
+}
+
+/* ==================== PDF EXPORT SYSTEM (7 QUESTIONS PER PAGE) ==================== */
+function escHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function openPdfModalForSelected(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(activeEls.length===0){alert('اختار محاضرة واحدة على الأقل لتحميلها!');return;}
+  const idxs=Array.from(activeEls).map(el=>parseInt(el.dataset.idx));
+  openPdfModal(idxs);
+}
+
+function openPdfModal(sectionIndices){
+  if(pdfGenerating)return;
+  pdfTargetSections=sectionIndices.slice();
+  const totalQ=pdfTargetSections.reduce((sum,idx)=>sum+QUESTION_BANK[idx].questions.length,0);
+  const pagesCount=Math.ceil(totalQ/QUESTIONS_PER_PAGE);
+  const titleText=pdfTargetSections.length===1
+    ? QUESTION_BANK[pdfTargetSections[0]].name
+    : `عدد ${pdfTargetSections.length} محاضرات مختارة`;
+  document.getElementById('pdfModalTargetInfo').innerHTML=
+    `<b>المحتوى:</b> ${escHtml(titleText)}<br><b>إجمالي الأسئلة:</b> ${totalQ} سؤالاً (${pagesCount} ورقة - 7 أسئلة لكل ورقة)`;
+  document.getElementById('pdfIncludeArabic').checked=state.showTranslation;
+  document.getElementById('pdfProgressWrap').classList.remove('show');
+  document.getElementById('pdfProgressFill').style.width='0%';
+  document.getElementById('btnDirectPdf').disabled=false;
+  document.getElementById('btnPrintPdf').disabled=false;
+  document.getElementById('btnCancelPdf').classList.add('hidden');
+  document.getElementById('pdfModal').classList.add('show');
+}
+
+function closePdfModal(){
+  if(pdfGenerating)return;
+  document.getElementById('pdfModal').classList.remove('show');
+}
+
+function cancelPdfGeneration(){
+  pdfCancelRequested=true;
+  document.getElementById('pdfProgressText').textContent='جارٍ الإلغاء...';
+}
+
+function setPdfBusyUI(busy){
+  pdfGenerating=busy;
+  document.getElementById('btnDirectPdf').disabled=busy;
+  document.getElementById('btnPrintPdf').disabled=busy;
+  document.getElementById('btnCancelPdf').classList.toggle('hidden',!busy);
+  if(busy){
+    document.getElementById('pdfProgressWrap').classList.add('show');
+  }else{
+    document.getElementById('pdfProgressWrap').classList.remove('show');
+  }
+}
+
+function getPdfOptions(){
+  const mode=(document.querySelector('input[name="pdfAnswerMode"]:checked')||{}).value||'solved';
+  const includeArabic=document.getElementById('pdfIncludeArabic').checked;
+  return {mode,includeArabic};
+}
+
+function buildPdfHeaderHtml(sectionName,totalQ,mode){
+  const modeLabel=mode==='solved'?'بنك أسئلة محلول بالإجابات والشرح':(mode==='exam_key'?'ورقة امتحان + مفتاح إجابة':'ورقة امتحان بدون إجابات');
+  return `<div class="pdf-doc-header">
+    <h2>Communication in Nursing QBank</h2>
+    <div class="pdf-sec-name">${escHtml(sectionName)}</div>
+    <div class="pdf-meta">إجمالي الأسئلة: ${totalQ} | 7 أسئلة بالصفحة | النمط: ${modeLabel} | MR. YASSIN THARWAT</div>
+  </div>`;
+}
+
+function buildPdfQuestionHtml(q,displayNum,secLabel,opts){
+  const isSolved=(opts.mode==='solved');
+  const qIsTF=isTFQuestion(q);
+  const badges=`<span class="pdf-badge">${qIsTF?'True / False':'MCQ'}</span>`;
+  const secTag=secLabel?`<span>${escHtml(secLabel)}</span>`:`<span>سؤال رقم ${displayNum}</span>`;
+
+  let html=`<div class="pdf-q-card">
+    <div class="pdf-q-top">${secTag}<div class="pdf-q-badges">${badges}</div></div>
+    <div class="pdf-q-en">${displayNum}. ${escHtml(q.en)}</div>`;
+  if(opts.includeArabic&&q.ar){
+    html+=`<div class="pdf-q-ar">${escHtml(q.ar)}</div>`;
+  }
+  html+=`<div class="pdf-opts">`;
+  q.options.forEach(o=>{
+    const cls=(isSolved&&o.correct)?'pdf-opt correct':'pdf-opt';
+    const mark=(isSolved&&o.correct)?' ✓':'';
+    html+=`<div class="${cls}">
+      <div class="pdf-opt-en">${escHtml(o.en)}${mark}</div>
+      ${(opts.includeArabic&&o.ar)?`<div class="pdf-opt-ar">${escHtml(o.ar)}</div>`:''}
+    </div>`;
+  });
+  html+=`</div>`;
+  if(isSolved&&q.explain_ar){
+    html+=`<div class="pdf-explain">💡 <b>التوضيح:</b> ${escHtml(q.explain_ar)}</div>`;
+  }
+  html+=`</div>`;
+  return html;
+}
+
+function getShortAnswerLabel(q){
+  if(isTFQuestion(q)){
+    const t=q.options.find(o=>o.correct);
+    return t?(t.en==='True'?'True':'False'):'-';
+  }
+  const idx=(q.options||[]).findIndex(o=>o.correct);
+  if(idx<0)return '-';
+  return ['A','B','C','D'][idx]||String(idx+1);
+}
+
+function collectPdfItems(){
+  const items=[];
+  let globalNum=1;
+  const multi=pdfTargetSections.length>1;
+  pdfTargetSections.forEach(sIdx=>{
+    const sec=QUESTION_BANK[sIdx];
+    sec.questions.forEach(q=>{
+      items.push({q,num:multi?globalNum:q.num,secLabel:multi?sec.name:''});
+      globalNum++;
+    });
+  });
+  return items;
+}
+
+function buildSevenPerPageChunks(items,titleName,opts){
+  const pages=[];
+  for(let start=0;start<items.length;start+=QUESTIONS_PER_PAGE){
+    const slice=items.slice(start,start+QUESTIONS_PER_PAGE);
+    let inner='';
+    if(start===0){
+      inner+=buildPdfHeaderHtml(titleName,items.length,opts.mode);
+    }
+    slice.forEach(item=>{
+      inner+=buildPdfQuestionHtml(item.q,item.num,item.secLabel,opts);
+    });
+    pages.push(inner);
+  }
+  if(opts.mode==='exam_key'){
+    const KEYS_PER_PAGE=80;
+    for(let start=0;start<items.length;start+=KEYS_PER_PAGE){
+      const slice=items.slice(start,start+KEYS_PER_PAGE);
+      let keyHtml=`<div class="pdf-key-title">${start===0?'مفتاح الإجابات الصحيحة (Answer Key)':'مفتاح الإجابات (تابع)'}</div><div class="pdf-key-grid">`;
+      slice.forEach(item=>{
+        keyHtml+=`<div class="pdf-key-item">${item.num}: ${escHtml(getShortAnswerLabel(item.q))}</div>`;
+      });
+      keyHtml+='</div>';
+      pages.push(keyHtml);
+    }
+  }
+  return pages;
+}
+
+function getPdfFileName(){
+  if(pdfTargetSections.length===1){
+    const idx=pdfTargetSections[0];
+    const slug=QUESTION_BANK[idx].nameEn.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    return `${slug||'Communication_Nursing_QBank'}.pdf`;
+  }
+  return `Communication_in_Nursing_QBank_${pdfTargetSections.length}_Lectures.pdf`;
+}
+
+async function preparePdfTranslations(items,includeArabic){
+  if(!includeArabic)return;
+  const needTrans=items.filter(it=>!it.q._transDone&&(!it.q.ar||it.q.options.some(o=>!o.ar)));
+  if(needTrans.length===0)return;
+
+  const progText=document.getElementById('pdfProgressText');
+  const progFill=document.getElementById('pdfProgressFill');
+  const BATCH=6;
+  let consecutiveFails=0;
+
+  for(let i=0;i<needTrans.length;i+=BATCH){
+    if(pdfCancelRequested||navigator.onLine===false||consecutiveFails>=2)break;
+    const done=Math.min(i,needTrans.length);
+    progText.textContent=`جارٍ تجهيز الترجمة العربية (${done} / ${needTrans.length})...`;
+    progFill.style.width=Math.round((done/needTrans.length)*30)+'%';
+    const batch=needTrans.slice(i,i+BATCH);
+    await Promise.all(batch.map(it=>ensureQuestionTranslated(it.q)));
+    if(batch.some(it=>!!it.q.ar))consecutiveFails=0;
+    else consecutiveFails++;
+  }
+}
+
+async function generateDirectPdf(){
+  if(typeof html2canvas==='undefined'||!window.jspdf||!window.jspdf.jsPDF){
+    alert('مكتبة إنشاء PDF المباشر غير متاحة بدون إنترنت. سيتم فتح نافذة الحفظ/الطباعة عبر المتصفح (تعمل أوفلاين وتدعم الحفظ كـ PDF).');
+    await printAsPdf();
+    return;
+  }
+
+  const opts=getPdfOptions();
+  const items=collectPdfItems();
+  const titleName=pdfTargetSections.length===1
+    ? QUESTION_BANK[pdfTargetSections[0]].name
+    : pdfTargetSections.map(i=>QUESTION_BANK[i].name).join(' + ');
+
+  pdfCancelRequested=false;
+  setPdfBusyUI(true);
+  const progText=document.getElementById('pdfProgressText');
+  const progFill=document.getElementById('pdfProgressFill');
+  progText.textContent='جارٍ التحضير...';
+  progFill.style.width='3%';
+
+  const staging=document.createElement('div');
+  staging.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;z-index:-1;';
+  document.body.appendChild(staging);
+
+  try{
+    await preparePdfTranslations(items,opts.includeArabic);
+    if(pdfCancelRequested){
+      setPdfBusyUI(false);
+      return;
+    }
+
+    const pagesHtml=buildSevenPerPageChunks(items,titleName,opts);
+    const currentBox=document.createElement('div');
+    currentBox.className='pdf-page-box';
+    staging.appendChild(currentBox);
+
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+    const totalPages=pagesHtml.length;
+
+    for(let p=0;p<totalPages;p++){
+      if(pdfCancelRequested){
+        setPdfBusyUI(false);
+        return;
+      }
+      progText.textContent=`جارٍ إنشاء صفحة ${p+1} من ${totalPages}...`;
+      progFill.style.width=(35+Math.round(((p+1)/totalPages)*60))+'%';
+
+      currentBox.innerHTML=`<div class="pdf-page-body">${pagesHtml[p]}</div><div class="pdf-page-footer"><span>صفحة ${p+1} من ${totalPages}</span><span>Created by MR. YASSIN THARWAT</span></div>`;
+      await new Promise(r=>setTimeout(r,15));
+
+      const canvas=await html2canvas(currentBox,{scale:1.75,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:794});
+      const imgData=canvas.toDataURL('image/jpeg',0.88);
+      const ratio=Math.min(210/canvas.width,297/canvas.height);
+      const imgW=canvas.width*ratio;
+      const imgH=canvas.height*ratio;
+      const offsetX=(210-imgW)/2;
+      if(p>0)pdf.addPage();
+      pdf.addImage(imgData,'JPEG',offsetX,0,imgW,imgH);
+    }
+
+    progFill.style.width='100%';
+    progText.textContent='تم تجهيز الملف بنجاح! جارٍ التحميل...';
+    pdf.save(getPdfFileName());
+    setTimeout(()=>{
+      setPdfBusyUI(false);
+      closePdfModal();
+    },600);
+  }catch(err){
+    alert('حدث خطأ أثناء إنشاء الملف المباشر: '+err.message+'\nسيتم التحويل إلى خيار الطباعة/الحفظ عبر المتصفح.');
+    setPdfBusyUI(false);
+    await printAsPdf();
+  }finally{
+    if(staging.parentNode)staging.parentNode.removeChild(staging);
+  }
+}
+
+async function printAsPdf(){
+  const opts=getPdfOptions();
+  const items=collectPdfItems();
+  const titleName=pdfTargetSections.length===1
+    ? QUESTION_BANK[pdfTargetSections[0]].name
+    : pdfTargetSections.map(i=>QUESTION_BANK[i].name).join(' + ');
+
+  pdfCancelRequested=false;
+  setPdfBusyUI(true);
+  await preparePdfTranslations(items,opts.includeArabic);
+  setPdfBusyUI(false);
+  if(pdfCancelRequested)return;
+
+  const pagesHtml=buildSevenPerPageChunks(items,titleName,opts);
+  const totalPages=pagesHtml.length;
+  let html='';
+  pagesHtml.forEach((pContent,idx)=>{
+    html+=`<div class="pdf-page-box">
+      <div class="pdf-page-body">${pContent}</div>
+      <div class="pdf-page-footer"><span>صفحة ${idx+1} من ${totalPages}</span><span>Created by MR. YASSIN THARWAT</span></div>
+    </div>`;
+  });
+
+  document.getElementById('print-area').innerHTML=html;
+  document.getElementById('pdfModal').classList.remove('show');
+  setTimeout(()=>window.print(),150);
+}
+/* ==================== END PDF EXPORT SYSTEM ==================== */
+
+document.addEventListener('click',function(e){const btn=e.target.closest('.big-btn');if(!btn)return;const rect=btn.getBoundingClientRect();const ripple=document.createElement('span');ripple.className='ripple';const size=Math.max(rect.width,rect.height);ripple.style.width=ripple.style.height=size+'px';ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';btn.appendChild(ripple);setTimeout(()=>ripple.remove(),500);});
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enterApp);}else{enterApp();}
+</script>
+</body>
+</html>
